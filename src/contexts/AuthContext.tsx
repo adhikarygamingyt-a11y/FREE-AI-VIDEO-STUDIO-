@@ -13,9 +13,12 @@ import {
 import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { auth, db, googleProvider } from '../firebase';
 import type {
+  AiCharacterRecord,
   AiModelConfig,
   AppNotification,
+  AudioTrackRecord,
   CreditTransactionRecord,
+  GeneratedImageRecord,
   GenerationLogRecord,
   GenerationQueueRecord,
   ModelProviderConfig,
@@ -45,6 +48,9 @@ interface AuthContextValue {
   isAdmin: boolean;
   isOwner: boolean;
   generations: VideoGenerationRecord[];
+  images: GeneratedImageRecord[];
+  audioTracks: AudioTrackRecord[];
+  characters: AiCharacterRecord[];
   queue: GenerationQueueRecord[];
   logs: GenerationLogRecord[];
   transactions: CreditTransactionRecord[];
@@ -99,6 +105,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isAdmin, setIsAdmin] = useState(false);
   const [isOwner, setIsOwner] = useState(false);
   const [generations, setGenerations] = useState<VideoGenerationRecord[]>([]);
+  const [images, setImages] = useState<GeneratedImageRecord[]>([]);
+  const [audioTracks, setAudioTracks] = useState<AudioTrackRecord[]>([]);
+  const [characters, setCharacters] = useState<AiCharacterRecord[]>([]);
   const [queue, setQueue] = useState<GenerationQueueRecord[]>([]);
   const [logs, setLogs] = useState<GenerationLogRecord[]>([]);
   const [transactions, setTransactions] = useState<CreditTransactionRecord[]>([]);
@@ -182,6 +191,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (typeof data.isAdmin === 'boolean') setIsAdmin(data.isAdmin);
       if (typeof data.isOwner === 'boolean') setIsOwner(data.isOwner);
       setGenerations(Array.isArray(data.generations) ? data.generations : []);
+      setImages(Array.isArray(data.images) ? data.images : []);
+      setAudioTracks(Array.isArray(data.audioTracks) ? data.audioTracks : []);
+      setCharacters(Array.isArray(data.characters) ? data.characters : []);
       setQueue(Array.isArray(data.queue) ? data.queue : []);
       setLogs(Array.isArray(data.logs) ? data.logs : []);
       setTransactions(Array.isArray(data.transactions) ? data.transactions : []);
@@ -281,6 +293,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setIsAdmin(false);
         setIsOwner(false);
         setGenerations([]);
+        setImages([]);
+        setAudioTracks([]);
+        setCharacters([]);
         setQueue([]);
         setLogs([]);
         setTransactions([]);
@@ -289,6 +304,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     });
     return unsub;
   }, [syncBackendSession]);
+
+  // Safeguard against screenshot race: if signed in yet credits stayed null, recover session automatically
+  useEffect(() => {
+    if (!authReady || !firebaseUser || credits !== null) return;
+    const timer = setTimeout(() => {
+      if (auth.currentUser?.uid === firebaseUser.uid) {
+        void syncBackendSession(firebaseUser);
+      }
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [authReady, firebaseUser, credits, syncBackendSession]);
 
   // Poll dashboard only while user has queued or processing jobs
   useEffect(() => {
@@ -385,6 +411,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isAdmin,
         isOwner,
         generations,
+        images,
+        audioTracks,
+        characters,
         queue,
         logs,
         transactions,

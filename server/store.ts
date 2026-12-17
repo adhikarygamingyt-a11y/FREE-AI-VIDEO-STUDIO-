@@ -2,23 +2,36 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import type {
+  AiCharacterRecord,
   AiModelConfig,
   AppNotification,
   AspectRatio,
+  AudioTrackRecord,
+  CameraMovementId,
   CinematicStyleId,
   ContactMessageRecord,
   CreditTransactionRecord,
   DurationCreditTier,
+  GeneratedImageRecord,
   GenerationLogRecord,
   GenerationMode,
   GenerationQueueRecord,
+  GenerationStage,
+  LightingPresetId,
   ModelProviderConfig,
+  ModerationEventRecord,
+  PromptDirectorBrief,
+  QualityControlReport,
+  StudioLanguage,
   SystemSettings,
   UserCredits,
   UserRecord,
   VideoGenerationRecord,
+  VideoQualityMode,
   VideoResolution,
   VideoSceneRecord,
+  VideoWorkflowPreset,
+  VoiceGender,
 } from '../src/types/studio';
 import {
   buildCinematicPrompt,
@@ -34,8 +47,16 @@ import {
   resolveEffectiveModelStatus,
   validateGenerationRequest,
 } from '../src/utils/studioLogic';
+import {
+  estimateGenerationProcessingSeconds,
+  recalculateRemainingSeconds,
+  type EtaEstimateResult,
+} from './etaEstimator';
 import { providerRegistry } from './providers/registry';
 import { getPrimaryAdminEmail, isVerifiedOwnerEmail, type AuthenticatedCaller } from './auth';
+
+import { AUDIO_DIR } from './audioService';
+import { IMAGES_DIR } from './imageService';
 
 export interface AdminEntry {
   uid: string;
@@ -49,6 +70,10 @@ interface StudioDatabaseState {
   user_credits: Record<string, UserCredits>;
   credit_transactions: CreditTransactionRecord[];
   video_generations: Record<string, VideoGenerationRecord>;
+  generated_images: Record<string, GeneratedImageRecord>;
+  audio_tracks: Record<string, AudioTrackRecord>;
+  ai_characters: Record<string, AiCharacterRecord>;
+  moderation_events: ModerationEventRecord[];
   generation_queue: Record<string, GenerationQueueRecord>;
   ai_models: Record<string, AiModelConfig>;
   model_providers: Record<string, ModelProviderConfig>;
@@ -67,7 +92,7 @@ export const VIDEOS_DIR = path.resolve(process.cwd(), 'storage', 'videos');
 export const UPLOADS_DIR = path.resolve(process.cwd(), 'storage', 'uploads');
 
 function ensureStorageDirs() {
-  for (const dir of [DATA_DIR, VIDEOS_DIR, UPLOADS_DIR]) {
+  for (const dir of [DATA_DIR, VIDEOS_DIR, UPLOADS_DIR, IMAGES_DIR, AUDIO_DIR]) {
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
@@ -85,6 +110,10 @@ function createInitialState(): StudioDatabaseState {
     user_credits: {},
     credit_transactions: [],
     video_generations: {},
+    generated_images: {},
+    audio_tracks: {},
+    ai_characters: {},
+    moderation_events: [],
     generation_queue: {},
     ai_models: {
       'ltx-video': {
@@ -97,7 +126,8 @@ function createInitialState(): StudioDatabaseState {
         requiresBilling: false,
         supportsTextToVideo: true,
         supportsImageToVideo: true,
-        supportedResolutions: ['720p'],
+        supportsVideoToVideo: true,
+        supportedResolutions: ['480p', '720p'],
         maxResolution: '720p',
         supportedAspectRatios: ['16:9', '9:16', '1:1'],
         supportedDurations: [...DURATION_PRESETS_SECONDS],
@@ -105,7 +135,7 @@ function createInitialState(): StudioDatabaseState {
         nativeClipSeconds: 6,
         defaultQualityNotes: 'Fast open-source T2V & I2V diffusion transformer with fluid camera motion.',
         limitationsNote:
-          'Native 720p max (6s native AI clip, extended up to 20m 50s via multi-scene FFmpeg chaining). Runs on free ZeroGPU Spaces, HF_TOKEN, or LTX_API_URL.',
+          'Supports 480p and native 720p max (6s native AI clip, extended up to 20m 50s via multi-scene FFmpeg chaining). Runs on free ZeroGPU Spaces, HF_TOKEN, or LTX_API_URL.',
         quotaInfo: '100% Free ZeroGPU Space / HF Inference or self-hosted Colab/Kaggle GPU',
         enabled: true,
         status: 'busy',
@@ -123,15 +153,16 @@ function createInitialState(): StudioDatabaseState {
         requiresBilling: false,
         supportsTextToVideo: true,
         supportsImageToVideo: true,
-        supportedResolutions: ['720p'],
+        supportsVideoToVideo: true,
+        supportedResolutions: ['480p', '720p'],
         maxResolution: '720p',
         supportedAspectRatios: ['16:9', '9:16', '1:1'],
         supportedDurations: [...DURATION_PRESETS_SECONDS],
         maxDurationSeconds: MAX_VIDEO_DURATION_SECONDS,
         nativeClipSeconds: 8,
-        defaultQualityNotes: 'Strong human motion, realistic physics, detailed 720p textures.',
+        defaultQualityNotes: 'Strong human motion, realistic physics, detailed 480p/720p textures.',
         limitationsNote:
-          'Native 720p output (8s native AI clip, extended up to 20m 50s via multi-scene FFmpeg chaining). Runs on free ZeroGPU Spaces / HF_TOKEN or WAN_API_URL.',
+          'Native 480p/720p output (8s native AI clip, extended up to 20m 50s via multi-scene FFmpeg chaining). Runs on free ZeroGPU Spaces / HF_TOKEN or WAN_API_URL.',
         quotaInfo: '100% Free ZeroGPU Space / HF Inference or self-hosted GPU queue',
         enabled: true,
         status: 'busy',
@@ -149,7 +180,8 @@ function createInitialState(): StudioDatabaseState {
         requiresBilling: false,
         supportsTextToVideo: true,
         supportsImageToVideo: true,
-        supportedResolutions: ['720p'],
+        supportsVideoToVideo: true,
+        supportedResolutions: ['480p', '720p'],
         maxResolution: '720p',
         supportedAspectRatios: ['16:9', '1:1'],
         supportedDurations: [...DURATION_PRESETS_SECONDS],
@@ -157,7 +189,7 @@ function createInitialState(): StudioDatabaseState {
         nativeClipSeconds: 6,
         defaultQualityNotes: 'Coherent 6-second open-source scene generation and camera motion.',
         limitationsNote:
-          'Supports 16:9 and 1:1 at native 720p (6s native AI clip, extended up to 20m 50s via FFmpeg chaining). Uses free ZeroGPU Space, HF_TOKEN, or COGVIDEO_API_URL.',
+          'Supports 16:9 and 1:1 at 480p/720p (6s native AI clip, extended up to 20m 50s via FFmpeg chaining). Uses free ZeroGPU Space, HF_TOKEN, or COGVIDEO_API_URL.',
         quotaInfo: '100% Free ZeroGPU Space / HF Inference or self-hosted GPU queue',
         enabled: true,
         status: 'busy',
@@ -175,7 +207,8 @@ function createInitialState(): StudioDatabaseState {
         requiresBilling: false,
         supportsTextToVideo: true,
         supportsImageToVideo: false,
-        supportedResolutions: ['720p'],
+        supportsVideoToVideo: true,
+        supportedResolutions: ['480p', '720p'],
         maxResolution: '720p',
         supportedAspectRatios: ['16:9', '9:16', '1:1'],
         supportedDurations: [...DURATION_PRESETS_SECONDS],
@@ -183,7 +216,7 @@ function createInitialState(): StudioDatabaseState {
         nativeClipSeconds: 8,
         defaultQualityNotes: 'High cinematic realism, consistent lighting, natural character framing.',
         limitationsNote:
-          'Text-to-Video only at native 720p (8s native clip, extended up to 20m 50s via FFmpeg chaining). Runs on free ZeroGPU Space, HF_TOKEN, or HUNYUAN_API_URL.',
+          'Text-to-Video & V2V at 480p/720p (8s native clip, extended up to 20m 50s via FFmpeg chaining). Runs on free ZeroGPU Space, HF_TOKEN, or HUNYUAN_API_URL.',
         quotaInfo: '100% Free ZeroGPU Space / HF Inference or HUNYUAN_API_URL',
         enabled: true,
         status: 'busy',
@@ -397,6 +430,10 @@ export class StudioStore {
         ...defaults,
         ...parsed,
         user_credits: migratedCredits,
+        generated_images: parsed.generated_images ?? {},
+        audio_tracks: parsed.audio_tracks ?? {},
+        ai_characters: parsed.ai_characters ?? {},
+        moderation_events: Array.isArray(parsed.moderation_events) ? parsed.moderation_events : [],
         credit_transactions: Array.isArray(parsed.credit_transactions) ? parsed.credit_transactions : [],
         ai_models: mergedModels,
         model_providers: mergedProviders,
@@ -744,6 +781,15 @@ export class StudioStore {
     const generations = Object.values(this.state.video_generations)
       .filter((g) => g.userId === uid)
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    const images = Object.values(this.state.generated_images)
+      .filter((img) => img.userId === uid)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    const audioTracks = Object.values(this.state.audio_tracks)
+      .filter((a) => a.userId === uid)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    const characters = Object.values(this.state.ai_characters)
+      .filter((c) => c.userId === uid)
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
     const queue = Object.values(this.state.generation_queue)
       .filter((q) => q.userId === uid && (q.status === 'queued' || q.status === 'processing'))
       .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
@@ -760,6 +806,9 @@ export class StudioStore {
       user: this.state.users[uid] ?? null,
       credits: credits ?? null,
       generations,
+      images,
+      audioTracks,
+      characters,
       queue,
       logs,
       transactions,
@@ -781,10 +830,42 @@ export class StudioStore {
     return true;
   }
 
+  getGenerationEtaEstimate(params: {
+    modelId: string;
+    mode: GenerationMode;
+    resolution: VideoResolution;
+    durationSeconds: number;
+    qualityMode?: VideoQualityMode;
+    hasAudio?: boolean;
+    hasLipSync?: boolean;
+  }): EtaEstimateResult {
+    const model = this.state.ai_models[params.modelId] ?? {
+      id: params.modelId || 'ltx-video',
+      nativeClipSeconds: 6,
+    };
+    const queueAheadCount = Object.values(this.state.generation_queue).filter(
+      (q) => q.status === 'queued' || q.status === 'processing'
+    ).length;
+
+    return estimateGenerationProcessingSeconds({
+      model,
+      mode: params.mode,
+      resolution: params.resolution,
+      durationSeconds: params.durationSeconds,
+      qualityMode: params.qualityMode,
+      hasAudio: params.hasAudio,
+      hasLipSync: params.hasLipSync,
+      queueAheadCount,
+      historicalGenerations: Object.values(this.state.video_generations),
+    });
+  }
+
   enqueueGeneration(params: {
     userId: string;
     caller?: AuthenticatedCaller;
+    projectTitle?: string;
     mode: GenerationMode;
+    workflowPreset?: VideoWorkflowPreset;
     prompt: string;
     style: CinematicStyleId;
     modelId: string;
@@ -794,11 +875,36 @@ export class StudioStore {
     autoFallback?: boolean;
     sourceImageName?: string;
     imageSignature?: string;
+    cameraMovement?: CameraMovementId;
+    lightingPreset?: LightingPresetId;
+    qualityMode?: VideoQualityMode;
+    includeAudio?: boolean;
+    variationCount?: number;
+    seed?: number;
+    voiceConsentConfirmed?: boolean;
+    editInstruction?: string;
+    referenceImagesCount?: number;
+    extendFromGenerationId?: string;
+    characterId?: string;
+    dialogueLanguage?: StudioLanguage;
+    dialogueGender?: VoiceGender;
+    dialogueScript?: string;
+    includeBgm?: boolean;
+    enableLipSync?: boolean;
   }): { generation: VideoGenerationRecord; queueItem: GenerationQueueRecord; credits: UserCredits } {
     this.refreshProviderHealth();
 
-    if (params.caller && (!this.state.users[params.userId] || !this.state.user_credits[params.userId])) {
+    if (params.caller) {
       this.ensureUserSession(params.caller);
+    } else if (this.state.users[params.userId] && !this.state.user_credits[params.userId]) {
+      const u = this.state.users[params.userId];
+      this.upsertUserSession({
+        uid: u.uid,
+        email: u.email,
+        emailVerified: true,
+        displayName: u.displayName,
+        photoURL: u.photoURL,
+      });
     }
 
     const user = this.state.users[params.userId];
@@ -809,6 +915,22 @@ export class StudioStore {
       user?.email?.toLowerCase() === getPrimaryAdminEmail() ||
       params.caller?.email?.toLowerCase() === OFFICIAL_OWNER_EMAIL ||
       params.caller?.email?.toLowerCase() === getPrimaryAdminEmail();
+
+    if (!this.state.user_credits[params.userId] && isOwnerOrAdmin) {
+      const todayIso = getTodayIsoDate();
+      const nowIso = new Date().toISOString();
+      this.state.user_credits[params.userId] = {
+        userId: params.userId,
+        balance: 0,
+        reservedCredits: 0,
+        dailyRemaining: this.state.system_settings.maxDailyGenerations,
+        dailyGenerationsUsed: 0,
+        lastDailyResetDate: todayIso,
+        totalEarned: 0,
+        totalSpent: 0,
+        updatedAt: nowIso,
+      };
+    }
 
     const credits = this.state.user_credits[params.userId];
     if (!credits) {
@@ -823,7 +945,8 @@ export class StudioStore {
     const currentCredits = this.state.user_credits[params.userId];
 
     const model = this.state.ai_models[params.modelId];
-    const bestAdapter = model ? providerRegistry.resolveBestFreeAdapter(model.id, params.mode) : undefined;
+    const modeForAdapter: GenerationMode = params.mode === 'video-to-video' ? 'text-to-video' : params.mode;
+    const bestAdapter = model ? providerRegistry.resolveBestFreeAdapter(model.id, modeForAdapter) : undefined;
     const rawProvider = model
       ? (bestAdapter ? this.state.model_providers[bestAdapter.providerId] : this.state.model_providers[model.providerId])
       : undefined;
@@ -831,7 +954,7 @@ export class StudioStore {
     const providerForValidation: ModelProviderConfig | undefined =
       rawProvider && bestAdapter
         ? (() => {
-            const probe = bestAdapter.checkHealth(model.id, params.mode);
+            const probe = bestAdapter.checkHealth(model.id, modeForAdapter);
             return {
               ...rawProvider,
               configured: probe.configured,
@@ -868,7 +991,6 @@ export class StudioStore {
       throw new Error('Rate limit exceeded. Please wait up to 60 seconds before submitting another video request.');
     }
 
-    // Duplicate-request protection (60s window)
     const fp = computeRequestFingerprint({
       userId: params.userId,
       mode: params.mode,
@@ -878,7 +1000,14 @@ export class StudioStore {
       resolution: params.resolution,
       aspectRatio: params.aspectRatio,
       durationSeconds: params.durationSeconds,
-      imageSignature: params.imageSignature,
+      imageSignature: [
+        params.imageSignature ?? '',
+        typeof params.seed === 'number' ? String(params.seed) : '',
+        params.workflowPreset ?? '',
+        params.editInstruction ?? '',
+      ]
+        .filter(Boolean)
+        .join('|'),
     });
     const lastSeen = this.state.recent_fingerprints[fp];
     if (lastSeen && Date.now() - lastSeen < 60_000) {
@@ -886,7 +1015,6 @@ export class StudioStore {
     }
     this.state.recent_fingerprints[fp] = Date.now();
 
-    // Reserve credits (deducted ONLY after successful completion; Owner bypasses credits)
     const cost = isOwnerOrAdmin ? 0 : validation.cost;
     const now = new Date().toISOString();
     const generationId = `gen_${crypto.randomUUID().replace(/-/g, '').slice(0, 16)}`;
@@ -917,20 +1045,65 @@ export class StudioStore {
       });
     }
 
+    const charProfile = params.characterId ? this.state.ai_characters[params.characterId] : undefined;
+    const characterDescriptor = charProfile
+      ? `${charProfile.name} (${charProfile.gender}, ${charProfile.ageGroup}, ${charProfile.facialFeatures}, ${charProfile.hairStyle}, wearing ${charProfile.outfit})`
+      : undefined;
+
     const scenePlan = buildSceneStoryboard(
       params.prompt,
       params.style,
       params.durationSeconds,
-      model.nativeClipSeconds ?? 6
+      model.nativeClipSeconds ?? 6,
+      {
+        cameraMovement: params.cameraMovement,
+        lightingPreset: params.lightingPreset,
+        characterDescriptor,
+      }
     );
+
+    const includeAudioFlag = params.includeAudio !== false;
+    const hasSpoken = Boolean(params.dialogueScript?.trim()) || /"[^"]{3,}"/.test(params.prompt);
+    const eta = this.getGenerationEtaEstimate({
+      modelId: model.id,
+      mode: params.mode,
+      resolution: params.resolution,
+      durationSeconds: params.durationSeconds,
+      qualityMode: params.qualityMode,
+      hasAudio: includeAudioFlag && (params.includeBgm !== false || hasSpoken),
+      hasLipSync: includeAudioFlag && params.enableLipSync !== false && hasSpoken,
+    });
 
     const generation: VideoGenerationRecord = {
       id: generationId,
       userId: params.userId,
+      projectTitle: params.projectTitle?.trim().slice(0, 80) || undefined,
       mode: params.mode,
+      workflowPreset: params.workflowPreset ?? 'standard',
       prompt: params.prompt.trim(),
-      enhancedPrompt: buildCinematicPrompt(params.prompt, params.style),
+      enhancedPrompt: buildCinematicPrompt(params.prompt, params.style, {
+        cameraMovement: params.cameraMovement,
+        lightingPreset: params.lightingPreset,
+        characterDescriptor,
+      }),
       style: params.style,
+      cameraMovement: params.cameraMovement ?? 'auto',
+      lightingPreset: params.lightingPreset ?? 'auto',
+      qualityMode: params.qualityMode ?? 'high',
+      includeAudio: includeAudioFlag,
+      variationCount: params.variationCount === 2 ? 2 : 1,
+      seed: typeof params.seed === 'number' && Number.isFinite(params.seed) ? Math.floor(params.seed) : undefined,
+      voiceConsentConfirmed: Boolean(params.voiceConsentConfirmed),
+      editInstruction: params.editInstruction?.trim().slice(0, 300) || undefined,
+      referenceImagesCount: params.referenceImagesCount,
+      extendFromGenerationId: params.extendFromGenerationId,
+      characterId: charProfile?.id,
+      characterName: charProfile?.name,
+      dialogueLanguage: params.dialogueLanguage ?? charProfile?.preferredLanguage,
+      dialogueGender: params.dialogueGender ?? charProfile?.voiceGender,
+      dialogueScript: params.dialogueScript?.trim() || undefined,
+      includeBgm: includeAudioFlag && params.includeBgm !== false,
+      enableLipSync: includeAudioFlag && params.enableLipSync !== false,
       modelId: model.id,
       modelName: model.name,
       originalModelId: model.id,
@@ -942,10 +1115,13 @@ export class StudioStore {
       durationSeconds: params.durationSeconds,
       sourceImageName: params.sourceImageName,
       status: 'queued',
-      progressPercent: 5,
+      generationStage: 'waiting_in_queue',
+      progressPercent: 0,
+      progressIndeterminate: false,
       totalScenes: scenePlan.length,
       completedScenes: 0,
-      estimatedGenerationSeconds: scenePlan.length * 35,
+      estimatedGenerationSeconds: eta.estimatedGenerationSeconds,
+      estimatedRemainingSeconds: eta.estimatedGenerationSeconds,
       scenes: scenePlan,
       downloadCount: 0,
       creditCost: cost,
@@ -1038,11 +1214,18 @@ export class StudioStore {
     return this.state.ai_models[modelId];
   }
 
+  private computeElapsedSeconds(startedIso?: string): number {
+    if (!startedIso) return 0;
+    const ms = Date.now() - Date.parse(startedIso);
+    return Number.isFinite(ms) && ms > 0 ? Math.round(ms / 1000) : 0;
+  }
+
   updateGenerationScenes(
     generationId: string,
     scenes: VideoSceneRecord[],
     completedScenes: number,
-    progressPercent: number
+    progressPercent: number,
+    opts?: { generationStage?: GenerationStage; progressIndeterminate?: boolean }
   ) {
     const gen = this.state.video_generations[generationId];
     if (!gen) return;
@@ -1050,6 +1233,16 @@ export class StudioStore {
     gen.totalScenes = scenes.length;
     gen.completedScenes = completedScenes;
     gen.progressPercent = Math.max(0, Math.min(99, Math.round(progressPercent)));
+    if (opts?.generationStage) gen.generationStage = opts.generationStage;
+    if (typeof opts?.progressIndeterminate === 'boolean') {
+      gen.progressIndeterminate = opts.progressIndeterminate;
+    }
+    gen.estimatedRemainingSeconds = recalculateRemainingSeconds({
+      initialEstimateSeconds: gen.estimatedGenerationSeconds ?? 30,
+      elapsedSeconds: this.computeElapsedSeconds(gen.processingStartedAt),
+      progressPercent: gen.progressPercent,
+      stage: gen.generationStage,
+    });
     gen.updatedAt = new Date().toISOString();
     this.save();
   }
@@ -1062,18 +1255,32 @@ export class StudioStore {
     this.save();
   }
 
-  updateQueueProgress(queueId: string, progressPercent: number) {
+  updateQueueProgress(
+    queueId: string,
+    progressPercent: number,
+    opts?: { generationStage?: GenerationStage; progressIndeterminate?: boolean }
+  ) {
     const q = this.state.generation_queue[queueId];
     if (!q) return;
     const gen = this.state.video_generations[q.generationId];
     if (gen) {
       gen.progressPercent = Math.max(0, Math.min(99, Math.round(progressPercent)));
+      if (opts?.generationStage) gen.generationStage = opts.generationStage;
+      if (typeof opts?.progressIndeterminate === 'boolean') {
+        gen.progressIndeterminate = opts.progressIndeterminate;
+      }
+      gen.estimatedRemainingSeconds = recalculateRemainingSeconds({
+        initialEstimateSeconds: gen.estimatedGenerationSeconds ?? 30,
+        elapsedSeconds: this.computeElapsedSeconds(gen.processingStartedAt),
+        progressPercent: gen.progressPercent,
+        stage: gen.generationStage,
+      });
       gen.updatedAt = new Date().toISOString();
       this.save();
     }
   }
 
-  markQueueProcessing(queueId: string, progressPercent = 30) {
+  markQueueProcessing(queueId: string, progressPercent = 0) {
     const q = this.state.generation_queue[queueId];
     if (!q) return;
     const now = new Date().toISOString();
@@ -1083,7 +1290,18 @@ export class StudioStore {
     const gen = this.state.video_generations[q.generationId];
     if (gen) {
       gen.status = 'processing';
-      gen.progressPercent = progressPercent;
+      gen.generationStage = 'initializing';
+      gen.progressIndeterminate = true;
+      if (!gen.processingStartedAt) {
+        gen.processingStartedAt = now;
+      }
+      gen.progressPercent = Math.max(0, Math.min(99, Math.round(progressPercent)));
+      gen.estimatedRemainingSeconds = recalculateRemainingSeconds({
+        initialEstimateSeconds: gen.estimatedGenerationSeconds ?? 30,
+        elapsedSeconds: this.computeElapsedSeconds(gen.processingStartedAt),
+        progressPercent: gen.progressPercent,
+        stage: gen.generationStage,
+      });
       gen.updatedAt = now;
     }
     this.save();
@@ -1097,6 +1315,8 @@ export class StudioStore {
       actualModelName?: string;
       actualProviderId?: string;
       fallbackReason?: string;
+      actualDurationSeconds?: number;
+      processingTimeSeconds?: number;
     }
   ) {
     const q = this.state.generation_queue[queueId];
@@ -1118,7 +1338,17 @@ export class StudioStore {
       }
 
       gen.status = 'completed';
+      gen.generationStage = 'completed';
       gen.progressPercent = 100;
+      gen.progressIndeterminate = false;
+      gen.completedAt = now;
+      gen.estimatedRemainingSeconds = 0;
+      const startRef = gen.processingStartedAt ?? gen.createdAt;
+      const computedElapsed = Math.max(1, this.computeElapsedSeconds(startRef));
+      gen.processingTimeSeconds = actualMeta?.processingTimeSeconds ?? computedElapsed;
+      if (typeof actualMeta?.actualDurationSeconds === 'number' && actualMeta.actualDurationSeconds > 0) {
+        gen.actualDurationSeconds = Number(actualMeta.actualDurationSeconds.toFixed(1));
+      }
       gen.videoUrl = videoUrl;
       gen.updatedAt = now;
 
@@ -1153,8 +1383,8 @@ export class StudioStore {
         modelId: gen.modelId,
         level: 'info',
         message: gen.fallbackUsed
-          ? `Generation completed via free fallback ${gen.modelName} (${gen.resolution}, ${formatDurationLabel(gen.durationSeconds)}).`
-          : `Generation completed (${gen.resolution}, ${formatDurationLabel(gen.durationSeconds)}).`,
+          ? `Generation completed via free fallback ${gen.modelName} (${gen.resolution}, ${formatDurationLabel(gen.actualDurationSeconds ?? gen.durationSeconds)}).`
+          : `Generation completed (${gen.resolution}, ${formatDurationLabel(gen.actualDurationSeconds ?? gen.durationSeconds)}).`,
       });
       this.addNotification(gen.userId, {
         type: 'completed',
@@ -1177,7 +1407,14 @@ export class StudioStore {
     const gen = this.state.video_generations[q.generationId];
     if (gen) {
       gen.status = 'failed';
+      gen.generationStage = 'failed';
       gen.progressPercent = 0;
+      gen.progressIndeterminate = false;
+      gen.completedAt = now;
+      gen.estimatedRemainingSeconds = 0;
+      if (gen.processingStartedAt) {
+        gen.processingTimeSeconds = Math.max(1, this.computeElapsedSeconds(gen.processingStartedAt));
+      }
       gen.errorMessage = errorMessage.slice(0, 1000);
       gen.updatedAt = now;
 
@@ -1228,6 +1465,29 @@ export class StudioStore {
 
   getGeneration(generationId: string): VideoGenerationRecord | undefined {
     return this.state.video_generations[generationId];
+  }
+
+  renameGeneration(
+    generationId: string,
+    callerUid: string,
+    isAdmin: boolean,
+    projectTitle: string
+  ): VideoGenerationRecord {
+    const gen = this.state.video_generations[generationId];
+    if (!gen) {
+      throw new Error('Video generation not found.');
+    }
+    if (!isAdmin && gen.userId !== callerUid) {
+      throw new Error('Forbidden: You can only rename your own projects.');
+    }
+    const clean = projectTitle.trim().slice(0, 80);
+    if (!clean) {
+      throw new Error('Project title cannot be empty.');
+    }
+    gen.projectTitle = clean;
+    gen.updatedAt = new Date().toISOString();
+    this.save();
+    return gen;
   }
 
   deleteGeneration(generationId: string, callerUid: string, isAdmin: boolean): boolean {
@@ -1308,6 +1568,241 @@ export class StudioStore {
     return record;
   }
 
+  attachGenerationProductionMeta(
+    generationId: string,
+    patch: {
+      directorBrief?: PromptDirectorBrief;
+      qualityControl?: QualityControlReport;
+      subtitleSrt?: string;
+      audioTrackId?: string;
+      enhancedPrompt?: string;
+      scenes?: VideoSceneRecord[];
+    }
+  ) {
+    const gen = this.state.video_generations[generationId];
+    if (!gen) return;
+    if (patch.directorBrief) gen.directorBrief = patch.directorBrief;
+    if (patch.qualityControl) gen.qualityControl = patch.qualityControl;
+    if (patch.subtitleSrt !== undefined) gen.subtitleSrt = patch.subtitleSrt;
+    if (patch.audioTrackId !== undefined) gen.audioTrackId = patch.audioTrackId;
+    if (patch.enhancedPrompt) gen.enhancedPrompt = patch.enhancedPrompt;
+    if (patch.scenes) gen.scenes = patch.scenes;
+    gen.updatedAt = new Date().toISOString();
+    this.save();
+  }
+
+  saveGeneratedImage(record: GeneratedImageRecord) {
+    this.state.generated_images[record.id] = record;
+    this.save();
+    return record;
+  }
+
+  getImage(id: string): GeneratedImageRecord | undefined {
+    return this.state.generated_images[id];
+  }
+
+  recordImageDownload(id: string) {
+    const img = this.state.generated_images[id];
+    if (!img) return;
+    img.downloadCount = (img.downloadCount ?? 0) + 1;
+    this.save();
+  }
+
+  deleteImage(id: string, callerUid: string, isAdmin: boolean): boolean {
+    const img = this.state.generated_images[id];
+    if (!img) return false;
+    if (!isAdmin && img.userId !== callerUid) {
+      throw new Error('Forbidden: You can only delete your own images.');
+    }
+    delete this.state.generated_images[id];
+    if (this.persistToDisk && fs.existsSync(IMAGES_DIR)) {
+      for (const ext of ['png', 'jpg', 'webp']) {
+        const p = path.resolve(IMAGES_DIR, `${id}.${ext}`);
+        if (p.startsWith(IMAGES_DIR + path.sep) && fs.existsSync(p)) {
+          fs.unlinkSync(p);
+        }
+      }
+    }
+    this.save();
+    return true;
+  }
+
+  saveAudioTrack(record: AudioTrackRecord) {
+    this.state.audio_tracks[record.id] = record;
+    this.save();
+    return record;
+  }
+
+  getAudioTrack(id: string): AudioTrackRecord | undefined {
+    return this.state.audio_tracks[id];
+  }
+
+  deleteAudioTrack(id: string, callerUid: string, isAdmin: boolean): boolean {
+    const track = this.state.audio_tracks[id];
+    if (!track) return false;
+    if (!isAdmin && track.userId !== callerUid) {
+      throw new Error('Forbidden: You can only delete your own audio tracks.');
+    }
+    delete this.state.audio_tracks[id];
+    if (this.persistToDisk) {
+      const p = path.resolve(AUDIO_DIR, `${id}.wav`);
+      if (p.startsWith(AUDIO_DIR + path.sep) && fs.existsSync(p)) {
+        fs.unlinkSync(p);
+      }
+    }
+    this.save();
+    return true;
+  }
+
+  saveCharacter(record: AiCharacterRecord) {
+    this.state.ai_characters[record.id] = record;
+    this.save();
+    return record;
+  }
+
+  getCharacter(id: string): AiCharacterRecord | undefined {
+    return this.state.ai_characters[id];
+  }
+
+  updateCharacter(id: string, callerUid: string, isAdmin: boolean, patch: Partial<AiCharacterRecord>): AiCharacterRecord {
+    const char = this.state.ai_characters[id];
+    if (!char) throw new Error('Character not found.');
+    if (!isAdmin && char.userId !== callerUid) {
+      throw new Error('Forbidden: You can only update your own characters.');
+    }
+    Object.assign(char, patch, { id: char.id, userId: char.userId, updatedAt: new Date().toISOString() });
+    this.save();
+    return char;
+  }
+
+  deleteCharacter(id: string, callerUid: string, isAdmin: boolean): boolean {
+    const char = this.state.ai_characters[id];
+    if (!char) return false;
+    if (!isAdmin && char.userId !== callerUid) {
+      throw new Error('Forbidden: You can only delete your own characters.');
+    }
+    delete this.state.ai_characters[id];
+    this.save();
+    return true;
+  }
+
+  recordModerationEvent(entry: Omit<ModerationEventRecord, 'id' | 'createdAt'>) {
+    this.state.moderation_events.unshift({
+      id: `mod_${crypto.randomUUID().slice(0, 12)}`,
+      ...entry,
+      createdAt: new Date().toISOString(),
+    });
+    this.state.moderation_events = this.state.moderation_events.slice(0, 200);
+    this.save();
+  }
+
+  saveEditedVideoGeneration(params: {
+    id: string;
+    userId: string;
+    title: string;
+    resolution: VideoResolution;
+    durationSeconds: number;
+    mp4Buffer: Buffer;
+  }): VideoGenerationRecord {
+    if (this.persistToDisk) {
+      ensureStorageDirs();
+      const target = path.resolve(VIDEOS_DIR, `${params.id}.mp4`);
+      if (!target.startsWith(VIDEOS_DIR + path.sep)) {
+        throw new Error('Invalid video export storage path.');
+      }
+      fs.writeFileSync(target, params.mp4Buffer);
+    }
+    const now = new Date().toISOString();
+    const record: VideoGenerationRecord = {
+      id: params.id,
+      userId: params.userId,
+      mode: 'video-to-video',
+      prompt: `Edited Timeline Project: ${params.title}`,
+      enhancedPrompt: params.title,
+      style: 'realistic-cinematic',
+      modelId: 'ffmpeg-editor',
+      modelName: 'Studio Timeline Video Editor',
+      providerId: 'local-ffmpeg',
+      resolution: params.resolution,
+      aspectRatio: '16:9',
+      durationSeconds: Math.max(1, Math.round(params.durationSeconds)),
+      status: 'completed',
+      progressPercent: 100,
+      downloadCount: 0,
+      creditCost: 0,
+      creditsReserved: false,
+      creditsSettled: true,
+      creditsRefunded: false,
+      videoUrl: `/api/videos/${params.id}/stream`,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.state.video_generations[params.id] = record;
+    this.save();
+    return record;
+  }
+
+  getStorageStats() {
+    const calcDir = (dir: string) => {
+      if (!this.persistToDisk || !fs.existsSync(dir)) return { files: 0, bytes: 0 };
+      const entries = fs.readdirSync(dir);
+      let bytes = 0;
+      for (const f of entries) {
+        try {
+          const st = fs.statSync(path.join(dir, f));
+          if (st.isFile()) bytes += st.size;
+        } catch {
+          // ignore
+        }
+      }
+      return { files: entries.length, bytes };
+    };
+    const videos = calcDir(VIDEOS_DIR);
+    const images = calcDir(IMAGES_DIR);
+    const audio = calcDir(AUDIO_DIR);
+    return {
+      videos,
+      images,
+      audio,
+      totalBytes: videos.bytes + images.bytes + audio.bytes,
+      totalMb: Number(((videos.bytes + images.bytes + audio.bytes) / (1024 * 1024)).toFixed(2)),
+    };
+  }
+
+  pruneOrphanedMedia(): { removedFiles: number } {
+    if (!this.persistToDisk) return { removedFiles: 0 };
+    let removedFiles = 0;
+    const validVideos = new Set(Object.keys(this.state.video_generations).map((id) => `${id}.mp4`));
+    if (fs.existsSync(VIDEOS_DIR)) {
+      for (const f of fs.readdirSync(VIDEOS_DIR)) {
+        if (!validVideos.has(f)) {
+          fs.unlinkSync(path.join(VIDEOS_DIR, f));
+          removedFiles += 1;
+        }
+      }
+    }
+    const validAudio = new Set(Object.keys(this.state.audio_tracks).map((id) => `${id}.wav`));
+    if (fs.existsSync(AUDIO_DIR)) {
+      for (const f of fs.readdirSync(AUDIO_DIR)) {
+        if (!validAudio.has(f)) {
+          fs.unlinkSync(path.join(AUDIO_DIR, f));
+          removedFiles += 1;
+        }
+      }
+    }
+    const validImgs = new Set(Object.keys(this.state.generated_images));
+    if (fs.existsSync(IMAGES_DIR)) {
+      for (const f of fs.readdirSync(IMAGES_DIR)) {
+        const stem = f.replace(/\.[^.]+$/, '');
+        if (!validImgs.has(stem)) {
+          fs.unlinkSync(path.join(IMAGES_DIR, f));
+          removedFiles += 1;
+        }
+      }
+    }
+    return { removedFiles };
+  }
+
   // Admin operations
   getAdminOverview() {
     this.refreshProviderHealth();
@@ -1323,6 +1818,9 @@ export class StudioStore {
         registeredUsers: allUsers.length,
         activeUsers: activeUsersCount,
         totalGeneratedVideos: allGenerations.length,
+        totalGeneratedImages: Object.keys(this.state.generated_images).length,
+        totalAudioTracks: Object.keys(this.state.audio_tracks).length,
+        totalCharacters: Object.keys(this.state.ai_characters).length,
         dailyGenerations: dailyGenerations.length,
         failedGenerations: failedGenerations.length,
         queuedJobs: Object.values(this.state.generation_queue).filter(
@@ -1342,6 +1840,8 @@ export class StudioStore {
       logs: this.state.generation_logs.slice(-100).reverse(),
       admins: Object.values(this.state.admin_users),
       contactMessages: this.state.contact_messages.slice(0, 50),
+      moderationEvents: this.state.moderation_events.slice(0, 60),
+      storageStats: this.getStorageStats(),
       systemHealth: {
         uptimeSeconds: Math.floor(process.uptime()),
         memoryMb: Math.round(process.memoryUsage().rss / (1024 * 1024)),

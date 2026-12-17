@@ -280,7 +280,9 @@ export class HuggingFaceSpacesAdapter implements VideoProviderAdapter {
   supportsModel(modelId: string, mode?: GenerationMode): boolean {
     const entry = this.routes[modelId];
     if (!entry) return false;
-    if (!mode) return Boolean((entry.t2v && entry.t2v.length > 0) || (entry.i2v && entry.i2v.length > 0));
+    if (!mode || mode === 'video-to-video') {
+      return Boolean((entry.t2v && entry.t2v.length > 0) || (entry.i2v && entry.i2v.length > 0));
+    }
     return mode === 'text-to-video'
       ? Boolean(entry.t2v && entry.t2v.length > 0)
       : Boolean(entry.i2v && entry.i2v.length > 0);

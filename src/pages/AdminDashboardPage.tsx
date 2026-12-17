@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   CheckCircle2,
   Cpu,
+  HardDrive,
   RefreshCw,
   Search,
   Shield,
@@ -30,6 +31,7 @@ import type {
   GenerationLogRecord,
   GenerationQueueRecord,
   ModelProviderConfig,
+  ModerationEventRecord,
   SystemSettings,
   UserCredits,
   UserRecord,
@@ -44,6 +46,9 @@ interface AdminOverviewResponse {
     registeredUsers: number;
     activeUsers: number;
     totalGeneratedVideos: number;
+    totalGeneratedImages?: number;
+    totalAudioTracks?: number;
+    totalCharacters?: number;
     dailyGenerations: number;
     failedGenerations: number;
     queuedJobs: number;
@@ -56,6 +61,14 @@ interface AdminOverviewResponse {
   logs: GenerationLogRecord[];
   admins: { uid: string; email: string; displayName: string; addedAt: string }[];
   contactMessages: ContactMessageRecord[];
+  moderationEvents?: ModerationEventRecord[];
+  storageStats?: {
+    videos: { files: number; bytes: number };
+    images: { files: number; bytes: number };
+    audio: { files: number; bytes: number };
+    totalBytes: number;
+    totalMb: number;
+  };
   systemHealth: {
     uptimeSeconds: number;
     memoryMb: number;
@@ -88,6 +101,7 @@ export function AdminDashboardPage() {
   // Add admin form
   const [newAdminUid, setNewAdminUid] = useState('');
   const [newAdminEmail, setNewAdminEmail] = useState('');
+  const [pruningStorage, setPruningStorage] = useState(false);
 
   const loadOverview = useCallback(async () => {
     if (!firebaseUser || !isAdmin) {
@@ -341,6 +355,27 @@ export function AdminDashboardPage() {
     }
   };
 
+  const handlePruneStorage = async () => {
+    setPruningStorage(true);
+    try {
+      const token = await getIdToken();
+      const res = await fetch('/api/admin/storage/prune', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        showToast(
+          `Pruned ${data.removedFiles ?? 0} orphaned media file(s). Total storage: ${data.storage?.totalMb ?? 0} MB.`,
+          'info'
+        );
+        await loadOverview();
+      }
+    } finally {
+      setPruningStorage(false);
+    }
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
       {/* Persistent Admin Header + Mandatory Developer Branding */}
@@ -512,6 +547,28 @@ export function AdminDashboardPage() {
                   </div>
                 </div>
               </div>
+
+              {overview.storageStats && (
+                <div className="rounded-xl border border-white/10 bg-[#12141A] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="space-y-1">
+                    <h2 className="text-sm font-semibold text-white inline-flex items-center gap-2">
+                      <HardDrive className="w-4 h-4 text-amber-400" />
+                      <span>Media Storage Footprint</span>
+                    </h2>
+                    <p className="text-xs text-zinc-400 font-mono tabular-nums">
+                      Videos: {overview.storageStats.videos.files} · Images: {overview.storageStats.images.files} · Audio: {overview.storageStats.audio.files} · Total: {overview.storageStats.totalMb} MB
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={pruningStorage}
+                    onClick={handlePruneStorage}
+                    className="px-4 py-2 rounded-lg border border-white/15 bg-[#090A0D] text-xs font-medium text-zinc-200 hover:bg-white/5 disabled:opacity-50 shrink-0"
+                  >
+                    {pruningStorage ? 'Pruning...' : 'Prune Orphaned Media'}
+                  </button>
+                </div>
+              )}
             </div>
           )}
 
@@ -1342,51 +1399,76 @@ export function AdminDashboardPage() {
           )}
 
           {tab === 'logs' && (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="rounded-xl border border-white/10 bg-[#12141A] p-5 space-y-3">
-                <h2 className="text-sm font-semibold text-white">Generation &amp; Provider Logs</h2>
-                {overview.logs.length === 0 ? (
-                  <p className="text-xs text-zinc-500">No logs recorded yet.</p>
-                ) : (
-                  <div className="max-h-96 overflow-y-auto divide-y divide-white/5 text-xs">
-                    {overview.logs.map((log) => (
-                      <div key={log.id} className="py-2.5 space-y-0.5">
-                        <div className="flex items-center justify-between">
-                          <span
-                            className={
-                              log.level === 'error'
-                                ? 'text-red-400 font-semibold'
-                                : log.level === 'warn'
-                                ? 'text-amber-400 font-semibold'
-                                : 'text-zinc-400 font-semibold'
-                            }
-                          >
-                            {log.level.toUpperCase()} {log.modelId ? `· ${log.modelId}` : ''}
-                          </span>
-                          <span className="font-mono text-zinc-500 tabular-nums">
-                            {new Date(log.createdAt).toLocaleTimeString()}
-                          </span>
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="rounded-xl border border-white/10 bg-[#12141A] p-5 space-y-3">
+                  <h2 className="text-sm font-semibold text-white">Generation &amp; Provider Logs</h2>
+                  {overview.logs.length === 0 ? (
+                    <p className="text-xs text-zinc-500">No logs recorded yet.</p>
+                  ) : (
+                    <div className="max-h-96 overflow-y-auto divide-y divide-white/5 text-xs">
+                      {overview.logs.map((log) => (
+                        <div key={log.id} className="py-2.5 space-y-0.5">
+                          <div className="flex items-center justify-between">
+                            <span
+                              className={
+                                log.level === 'error'
+                                  ? 'text-red-400 font-semibold'
+                                  : log.level === 'warn'
+                                  ? 'text-amber-400 font-semibold'
+                                  : 'text-zinc-400 font-semibold'
+                              }
+                            >
+                              {log.level.toUpperCase()} {log.modelId ? `· ${log.modelId}` : ''}
+                            </span>
+                            <span className="font-mono text-zinc-500 tabular-nums">
+                              {new Date(log.createdAt).toLocaleTimeString()}
+                            </span>
+                          </div>
+                          <p className="text-zinc-200">{log.message}</p>
                         </div>
-                        <p className="text-zinc-200">{log.message}</p>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="rounded-xl border border-white/10 bg-[#12141A] p-5 space-y-3">
+                  <h2 className="text-sm font-semibold text-white">Contact Us Inquiries</h2>
+                  {overview.contactMessages.length === 0 ? (
+                    <p className="text-xs text-zinc-500">No contact submissions yet.</p>
+                  ) : (
+                    <div className="max-h-96 overflow-y-auto divide-y divide-white/5 text-xs">
+                      {overview.contactMessages.map((msg) => (
+                        <div key={msg.id} className="py-3 space-y-1">
+                          <div className="flex justify-between">
+                            <span className="font-semibold text-white">{msg.subject}</span>
+                            <span className="text-zinc-500">{msg.email}</span>
+                          </div>
+                          <p className="text-zinc-300">{msg.message}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
 
               <div className="rounded-xl border border-white/10 bg-[#12141A] p-5 space-y-3">
-                <h2 className="text-sm font-semibold text-white">Contact Us Inquiries</h2>
-                {overview.contactMessages.length === 0 ? (
-                  <p className="text-xs text-zinc-500">No contact submissions yet.</p>
+                <h2 className="text-sm font-semibold text-white">Content Safety &amp; Moderation Events</h2>
+                {!overview.moderationEvents || overview.moderationEvents.length === 0 ? (
+                  <p className="text-xs text-zinc-500">No moderation blocks recorded.</p>
                 ) : (
-                  <div className="max-h-96 overflow-y-auto divide-y divide-white/5 text-xs">
-                    {overview.contactMessages.map((msg) => (
-                      <div key={msg.id} className="py-3 space-y-1">
-                        <div className="flex justify-between">
-                          <span className="font-semibold text-white">{msg.subject}</span>
-                          <span className="text-zinc-500">{msg.email}</span>
+                  <div className="max-h-72 overflow-y-auto divide-y divide-white/5 text-xs">
+                    {overview.moderationEvents.map((ev) => (
+                      <div key={ev.id} className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="text-red-300 font-medium">
+                            [{ev.surface}] {ev.category} — {ev.reason}
+                          </p>
+                          <p className="text-zinc-400 truncate">{ev.promptSnippet}</p>
                         </div>
-                        <p className="text-zinc-300">{msg.message}</p>
+                        <span className="font-mono text-zinc-500 tabular-nums shrink-0">
+                          {new Date(ev.createdAt).toLocaleString()}
+                        </span>
                       </div>
                     ))}
                   </div>

@@ -1,9 +1,13 @@
 import type {
   AiModelConfig,
   AspectRatio,
+  CameraMovementId,
   CinematicStyleId,
   DurationCreditTier,
   GenerationMode,
+  GenerationStage,
+  ImageStyleId,
+  LightingPresetId,
   ModelProviderConfig,
   ModelStatus,
   ProviderStatus,
@@ -12,6 +16,7 @@ import type {
   VideoResolution,
   VideoSceneRecord,
   VideoStylePreset,
+  VideoWorkflowPreset,
 } from '../types/studio';
 
 export const DEVELOPER_BRANDING_TEXT = 'WEBSITE MADE BY ABIR ADHIKARY';
@@ -86,34 +91,100 @@ export function formatDurationLabel(totalSeconds: number): string {
   return secs === 0 ? `${mins}m` : `${mins}m ${secs}s`;
 }
 
+export function formatMmSsDuration(totalSeconds: number): string {
+  const safe = Math.max(0, Math.round(Number.isFinite(totalSeconds) ? totalSeconds : 0));
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+export const GENERATION_STAGE_LABELS: Record<GenerationStage, string> = {
+  waiting_in_queue: 'Waiting in Queue',
+  initializing: 'Initializing',
+  generating_video: 'Generating Video',
+  processing_audio: 'Processing Audio',
+  final_rendering: 'Final Rendering',
+  completed: 'Completed',
+  failed: 'Failed',
+};
+
+export function formatGenerationStageLabel(
+  stage?: GenerationStage,
+  fallbackStatus?: string
+): string {
+  if (stage && GENERATION_STAGE_LABELS[stage]) {
+    return GENERATION_STAGE_LABELS[stage];
+  }
+  switch (fallbackStatus) {
+    case 'queued':
+      return 'Waiting in Queue';
+    case 'processing':
+      return 'Generating Video';
+    case 'completed':
+      return 'Completed';
+    case 'failed':
+      return 'Failed';
+    default:
+      return 'Waiting in Queue';
+  }
+}
+
 export const VIDEO_STYLES: VideoStylePreset[] = [
   {
     id: 'realistic-cinematic',
     label: 'Realistic Cinematic',
     description: 'Anamorphic 35mm depth, natural skin texture, filmic dynamic range, and motivated lighting.',
     promptDirective:
-      '35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing.',
+      '35mm anamorphic cinema film, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing.',
   },
   {
     id: 'ultra-realistic',
     label: 'Ultra Realistic',
     description: 'Photorealistic optical clarity, lifelike anatomy, micro-detail textures, and real-world physics.',
     promptDirective:
-      'photorealistic live-action footage, true-to-life skin pores and eyes, accurate physics and object contact, detailed natural environment, crisp natural daylight shadows, zero flicker, high temporal coherence.',
+      'photorealistic live-action footage, true-to-life surface details, accurate physics and object contact, detailed natural environment, crisp daylight shadows, zero flicker.',
+  },
+  {
+    id: 'action',
+    label: 'Action & Dynamic Stunt',
+    description: 'High-energy kinetic framing, motion clarity, impact physics, and dramatic lens momentum.',
+    promptDirective:
+      'high-stakes action cinema, crisp motion shutter, physically accurate kinetic momentum, dust and debris physics, tight gimbal tracking camera.',
+  },
+  {
+    id: 'horror',
+    label: 'Horror & Suspense',
+    description: 'Low-key volumetric shadows, eerie fog, suspenseful slow push-ins, and chilled moonlight grading.',
+    promptDirective:
+      'atmospheric horror cinema, deep chiaroscuro shadows, creeping nocturnal mist, cold blue moonlight contrast, slow deliberate camera push-in.',
+  },
+  {
+    id: 'comedy',
+    label: 'Comedy & Lighthearted',
+    description: 'Bright high-key warmth, crisp facial timing, vivid scenic detail, and lively balanced framing.',
+    promptDirective:
+      'bright comedy feature film look, expressive facial timing, warm high-key natural lighting, crisp medium-wide framing.',
+  },
+  {
+    id: 'romance',
+    label: 'Romance & Golden Hour',
+    description: 'Warm sunset bokeh, tender expression capture, soft key light, and gentle floating camera drift.',
+    promptDirective:
+      'intimate romantic cinema, warm golden-hour rim light, creamy 50mm lens bokeh, soft wind motion, delicate emotional continuity.',
   },
   {
     id: 'anime',
     label: 'Anime',
     description: 'Theatrical Japanese cel animation with expressive keyframing and luminous background art.',
     promptDirective:
-      'theatrical high-budget anime film sequence, clean expressive character linework, consistent character proportions across frames, hand-painted atmospheric skies, fluid 24fps sakuga motion.',
+      'theatrical high-budget anime film sequence, clean expressive linework, consistent character proportions across frames, hand-painted atmospheric skies, fluid 24fps sakuga motion.',
   },
   {
     id: '3d-animation',
     label: '3D Animation',
     description: 'Feature-grade physically based 3D rendering with subsurface scattering and smooth rig physics.',
     promptDirective:
-      'feature-film 3D CGI animation, physically based materials, soft subsurface scattering, expressive character animation, global illumination, smooth cinematic crane camera movement.',
+      'feature-film 3D CGI animation, physically based materials, global illumination, smooth cinematic camera movement.',
   },
   {
     id: 'cartoon',
@@ -134,7 +205,7 @@ export const VIDEO_STYLES: VideoStylePreset[] = [
     label: 'Fantasy',
     description: 'Richly textured mythical worlds with grounded atmospheric fog, volumetric rays, and wardrobe detail.',
     promptDirective:
-      'epic theatrical fantasy cinema, intricate fabric and metal textures, volumetric light beams, realistic atmospheric mist, grounded camera tracking shot, consistent character appearance.',
+      'epic theatrical fantasy cinema, intricate fabric and metal textures, volumetric light beams, realistic atmospheric mist, grounded camera tracking shot.',
   },
   {
     id: 'sci-fi',
@@ -148,29 +219,182 @@ export const VIDEO_STYLES: VideoStylePreset[] = [
     label: 'Professional Commercial',
     description: 'Controlled studio rim lighting, macro material clarity, and high-precision camera sweeps.',
     promptDirective:
-      'high-end commercial film production, precision studio rim lighting, razor-sharp product textures, fluid motorized slider camera motion, clean specular highlights.',
+      'high-end commercial film production, precision studio rim lighting, razor-sharp product textures, fluid motorized slider camera motion.',
   },
   {
     id: 'nature-wildlife',
     label: 'Nature and Wildlife',
     description: 'Telephoto natural-history cinematography with organic fur/feather physics and golden-hour realism.',
     promptDirective:
-      'ultra-crisp natural history wildlife cinema, telephoto lens bokeh, authentic animal locomotion and fur detail, organic wind and foliage physics, golden-hour natural sunlight.',
+      'ultra-crisp natural history wildlife cinema, telephoto lens bokeh, authentic animal locomotion and fur detail, organic wind and foliage physics.',
   },
   {
     id: 'historical-cinematic',
     label: 'Historical Cinematic',
     description: 'Period-accurate wardrobe, candlelight/torch chiaroscuro, and museum-grade production design.',
     promptDirective:
-      'epic period historical cinema, authentic weathered stone and woven linen textures, motivated natural torchlight and window chiaroscuro, sweeping steady tracking camera.',
+      'epic period historical cinema, authentic weathered stone and woven linen textures, motivated natural torchlight and window chiaroscuro.',
   },
   {
     id: 'educational-animation',
-    label: 'Educational Animation',
-    description: 'Crystal-clear instructional visual storytelling with clean cutaways and legible motion pacing.',
+    label: 'Educational Biology Animation',
+    description: 'Crystal-clear instructional biology storytelling with medical cutaways and clean pacing.',
     promptDirective:
-      'high-clarity 3D educational visualization, clean spatial staging, smooth explanatory camera pans, precise mechanical or scientific motion, soft studio illumination.',
+      'high-clarity 3D medical and biological educational visualization, clean anatomical staging, smooth explanatory camera pans, soft studio illumination.',
   },
+  {
+    id: 'pregnancy-fetal',
+    label: 'Pregnancy & Fetal Development',
+    description: 'Scientific medical animation visualizing embryonic and fetal growth stages clearly.',
+    promptDirective:
+      'scientifically accurate medical textbook 3D visualization of embryonic and fetal development in utero, translucent tissue lighting, gentle orbital macro motion.',
+  },
+  {
+    id: 'anatomy-3d',
+    label: '3D Human Anatomy Visualization',
+    description: 'Layered medical anatomy render detailing skeletal, muscular, or reproductive organs cleanly.',
+    promptDirective:
+      'clinical 3D human anatomy visualization, museum-grade scientific educational model, neutral laboratory illumination, smooth 360-degree camera orbit.',
+  },
+];
+
+export const IMAGE_STYLES: {
+  id: ImageStyleId;
+  label: string;
+  description: string;
+  promptDirective: string;
+}[] = [
+  {
+    id: 'realistic-character',
+    label: 'Realistic Fictional Character',
+    description: 'Photorealistic adult studio portrait with accurate anatomy, skin texture, and wardrobe consistency.',
+    promptDirective:
+      'photorealistic fictional adult portrait photography, natural skin pores, authentic fabric weave, sharp eye catchlights, Leica 85mm lens',
+  },
+  {
+    id: 'cinematic-portrait',
+    label: 'Cinematic Portrait',
+    description: 'Film-still character study with anamorphic bokeh and motivated key lighting.',
+    promptDirective:
+      '35mm cinema still frame portrait, dramatic key lighting, rich color grade, shallow depth of field',
+  },
+  {
+    id: 'fashion-artistic',
+    label: 'Fashion & Artistic Photography',
+    description: 'Editorial studio lighting, sculptural silhouette, and fine texture craft.',
+    promptDirective:
+      'high-fashion editorial studio photograph, tasteful fine-art sculptural lighting, refined wardrobe textures, medium format Hasselblad look',
+  },
+  {
+    id: 'fantasy',
+    label: 'Fantasy Concept Art',
+    description: 'Richly illustrated mythical environments and detailed character wardrobe.',
+    promptDirective:
+      'high-craft fantasy concept artwork, intricate armor and cloak embroidery, volumetric atmospheric lighting',
+  },
+  {
+    id: 'anime',
+    label: 'Anime Illustration',
+    description: 'Crisp theatrical cel art with expressive eyes and luminous palette.',
+    promptDirective:
+      'theatrical anime key visual illustration, crisp cel shading, expressive eyes, detailed background matte painting',
+  },
+  {
+    id: 'cartoon',
+    label: 'Stylized Cartoon',
+    description: 'Clean graphic lines, charming proportions, and bold color blocking.',
+    promptDirective:
+      'stylized 2D cartoon character illustration, bold clean linework, harmonious palette, crisp shapes',
+  },
+  {
+    id: '3d-render',
+    label: '3D CGI Character / Render',
+    description: 'Physically based 3D model with clean studio subsurface scattering.',
+    promptDirective:
+      'high-detail 3D CGI render, physically based shading, soft studio rim light, Octane render clarity',
+  },
+  {
+    id: 'anatomy-medical',
+    label: 'Human Anatomy Textbook Diagram',
+    description: 'Scientifically accurate non-erotic adult male or female biological anatomy plate.',
+    promptDirective:
+      'scientifically accurate medical textbook human anatomy illustration, clean neutral white clinical background, precise anatomical proportions, educational plate',
+  },
+  {
+    id: 'reproductive-anatomy',
+    label: 'Reproductive Biology Illustration',
+    description: 'Educational biological diagram illustrating adult human reproductive systems for students.',
+    promptDirective:
+      'scientific biology textbook cross-section anatomical diagram of the adult human reproductive system, clinical neutral palette, medically accurate, educational schematic',
+  },
+];
+
+export const CAMERA_MOVEMENT_OPTIONS: {
+  id: CameraMovementId;
+  label: string;
+  directive: string;
+}[] = [
+  { id: 'auto', label: 'Auto (Match Prompt)', directive: '' },
+  { id: 'cinematic-movement', label: 'Cinematic Camera Movement', directive: 'fluid theatrical stabilized cinema camera choreography' },
+  { id: 'zoom-in', label: 'Zoom In', directive: 'smooth optical lens zoom-in toward the focal subject' },
+  { id: 'zoom-out', label: 'Zoom Out', directive: 'smooth optical lens zoom-out revealing the surrounding world' },
+  { id: 'pan-left', label: 'Pan Left', directive: 'smooth horizontal camera pan left across the scene' },
+  { id: 'pan-right', label: 'Pan Right', directive: 'smooth horizontal camera pan right across the scene' },
+  { id: 'tilt-up', label: 'Tilt Up', directive: 'vertical camera tilt upward revealing vertical height and sky' },
+  { id: 'tilt-down', label: 'Tilt Down', directive: 'vertical camera tilt downward from sky/ceiling onto the subject' },
+  { id: 'dolly-in', label: 'Dolly In', directive: 'physical stabilized forward dolly push-in on tracks' },
+  { id: 'dolly-out', label: 'Dolly Out', directive: 'physical stabilized backward dolly pull-out on tracks' },
+  { id: 'tracking-follow', label: 'Tracking Shot', directive: 'fluid side-tracking camera following the subject continuously' },
+  { id: 'drone-shot', label: 'Drone Shot', directive: 'elevated sweeping aerial drone flight perspective' },
+  { id: 'close-up-macro', label: 'Close-Up Macro', directive: 'intimate close-up macro lens focus with crisp subject foreground' },
+  { id: 'wide-angle', label: 'Wide Angle', directive: '24mm wide-angle establishing lens capturing full environment depth' },
+  { id: 'first-person-view', label: 'First Person View (POV)', directive: 'immersive eye-level first-person POV camera perspective' },
+  { id: 'third-person-view', label: 'Third Person View', directive: 'over-the-shoulder / third-person follow camera perspective' },
+  { id: 'static-locked', label: 'Static Tripod Lock', directive: 'steady tripod-locked camera frame with zero camera shake' },
+  { id: 'aerial-crane', label: 'Aerial / Crane Rise', directive: 'sweeping elevated crane rise revealing scenic scale' },
+];
+
+export const VIDEO_WORKFLOW_PRESETS: {
+  id: VideoWorkflowPreset;
+  label: string;
+  mode: GenerationMode;
+  hint: string;
+}[] = [
+  { id: 'standard', label: 'Standard Prompt', mode: 'text-to-video', hint: 'Direct Text-to-Video scene' },
+  { id: 'cinematic-film', label: 'Text-to-Cinematic-Film', mode: 'text-to-video', hint: 'Anamorphic theatrical storytelling' },
+  { id: 'story-to-video', label: 'AI Story-to-Video', mode: 'text-to-video', hint: 'Connected multi-beat story continuity' },
+  { id: 'first-last-frame', label: 'First & Last Frame', mode: 'image-to-video', hint: 'Anchor start & optional end keyframe' },
+  { id: 'character-reference', label: 'Character Reference', mode: 'image-to-video', hint: 'Lock face, hair & wardrobe identity' },
+  { id: 'style-reference', label: 'Style Reference', mode: 'image-to-video', hint: 'Transfer artistic palette & look' },
+  { id: 'product-reference', label: 'Product Reference', mode: 'image-to-video', hint: 'Showcase exact uploaded product' },
+  { id: 'multi-reference', label: 'Multiple Reference Images', mode: 'image-to-video', hint: 'Combine up to 3 character/style refs' },
+  { id: 'extend-video', label: 'Extend Existing Video', mode: 'video-to-video', hint: 'Continue previous scene seamlessly' },
+  { id: 'ai-edit', label: 'AI Video Edit / Restyle', mode: 'video-to-video', hint: 'Background, lighting, stabilize or upscale' },
+];
+
+export const VIDEO_EDITING_PRESETS: { id: string; label: string; instruction: string }[] = [
+  { id: 'extend', label: 'Extend / Continue Scene', instruction: 'Continue the previous action seamlessly without visual jumps.' },
+  { id: 'replace-bg', label: 'Replace Background', instruction: 'Replace the background with a cinematic evening city skyline while keeping foreground motion crisp.' },
+  { id: 'change-lighting', label: 'Change Lighting (Golden Hour)', instruction: 'Relight the scene with warm golden-hour rim sunlight.' },
+  { id: 'change-weather', label: 'Change Weather (Rain & Mist)', instruction: 'Add atmospheric evening rain, cool contrast, and mist.' },
+  { id: 'stabilize', label: 'Stabilize Camera', instruction: 'Stabilize handheld camera shake using smooth motion compensation.' },
+  { id: 'upscale', label: 'Upscale Video', instruction: 'Upscale output cleanly to higher clarity and sharpness.' },
+  { id: 'outpaint', label: 'Expand Video Frame (Outpainting)', instruction: 'Expand frame canvas smoothly into widescreen 16:9 cinema format.' },
+  { id: 'remove-element', label: 'Remove Unwanted Elements / Clean Frame', instruction: 'Denoise and clean unwanted distractions from the frame edges.' },
+];
+
+export const LIGHTING_PRESET_OPTIONS: {
+  id: LightingPresetId;
+  label: string;
+  directive: string;
+}[] = [
+  { id: 'auto', label: 'Auto (Match Prompt)', directive: '' },
+  { id: 'natural-daylight', label: 'Natural Daylight', directive: 'crisp balanced outdoor daylight with soft natural shadows' },
+  { id: 'golden-hour', label: 'Golden Hour Sunset', directive: 'warm golden-hour sunlight with soft rim highlights' },
+  { id: 'studio-softbox', label: 'Studio Softbox Key', directive: 'clean balanced 3-point studio softbox lighting' },
+  { id: 'moody-low-key', label: 'Moody Low-Key Night', directive: 'low-key cinematic night illumination with cool atmospheric shadows' },
+  { id: 'dramatic-chiaroscuro', label: 'Dramatic Chiaroscuro', directive: 'high-contrast directional window and practical light beams' },
+  { id: 'clinical-clean', label: 'Clinical Educational Light', directive: 'even diffuse medical visualization lighting for maximum clarity' },
 ];
 
 export const ASPECT_RATIO_OPTIONS: {
@@ -241,10 +465,35 @@ export function getStylePreset(styleId: CinematicStyleId): VideoStylePreset {
   return VIDEO_STYLES.find((s) => s.id === styleId) ?? VIDEO_STYLES[0];
 }
 
-export function buildCinematicPrompt(rawPrompt: string, styleId: CinematicStyleId): string {
+export function buildCinematicPrompt(
+  rawPrompt: string,
+  styleId: CinematicStyleId,
+  options?: {
+    cameraMovement?: CameraMovementId;
+    lightingPreset?: LightingPresetId;
+    characterDescriptor?: string;
+    characterLockNote?: string;
+  }
+): string {
   const cleaned = rawPrompt.trim().replace(/\s+/g, ' ');
   const preset = getStylePreset(styleId);
-  return `${cleaned}. Style and cinematography: ${preset.promptDirective}`;
+  const parts = [cleaned];
+  if (options?.characterDescriptor) {
+    parts.push(`Featured Character Appearance Lock: ${options.characterDescriptor.trim()}`);
+  }
+  if (options?.characterLockNote) {
+    parts.push(options.characterLockNote.trim());
+  }
+  const cam = CAMERA_MOVEMENT_OPTIONS.find((c) => c.id === options?.cameraMovement);
+  if (cam?.directive) {
+    parts.push(`Camera: ${cam.directive}`);
+  }
+  const light = LIGHTING_PRESET_OPTIONS.find((l) => l.id === options?.lightingPreset);
+  if (light?.directive) {
+    parts.push(`Lighting: ${light.directive}`);
+  }
+  parts.push(`Style & Cinematography: ${preset.promptDirective}`);
+  return parts.join('. ');
 }
 
 export function estimateSceneCount(totalDurationSeconds: number, nativeClipSeconds = 6): number {
@@ -262,19 +511,25 @@ export function buildSceneStoryboard(
   rawPrompt: string,
   styleId: CinematicStyleId,
   totalDurationSeconds: number,
-  nativeClipSeconds = 6
+  nativeClipSeconds = 6,
+  options?: {
+    cameraMovement?: CameraMovementId;
+    lightingPreset?: LightingPresetId;
+    characterDescriptor?: string;
+    characterLockNote?: string;
+  }
 ): VideoSceneRecord[] {
   const safeDur = clampDurationSeconds(totalDurationSeconds);
   const count = estimateSceneCount(safeDur, nativeClipSeconds);
-  const enhancedBase = buildCinematicPrompt(rawPrompt, styleId);
+  const enhancedBase = buildCinematicPrompt(rawPrompt, styleId, options);
   const perSceneSeconds = Math.max(2, Math.min(nativeClipSeconds, Math.round(safeDur / count)));
 
   const narrativeBeats = [
-    'Establishing opening shot with natural environment framing and coherent character introduction',
-    'Smooth mid-action camera tracking preserving exact subject appearance, wardrobe, and lighting direction',
-    'Dynamic close-to-medium motion progression with realistic physics and seamless environmental continuity',
-    'Atmospheric transitional sweep maintaining consistent color palette, depth of field, and light source',
-    'Steady narrative climax shot with fluid character motion and crisp background detail',
+    'Establishing opening shot preserving exact requested subject(s) and environment without extra people',
+    'Smooth mid-action camera tracking keeping identical character appearance, wardrobe, and lighting direction',
+    'Focused close-to-medium progression preserving exact physics, motion, and environmental continuity',
+    'Continuous atmospheric transition maintaining exact same characters, palette, and light source',
+    'Climactic narrative shot with consistent subject identity and clean background detail',
     'Resolving closing cinematographic frame with gentle stabilized camera drift',
   ];
 
@@ -306,6 +561,9 @@ export function getSupportedDurationsForModel(model: AiModelConfig | undefined):
 }
 
 export function isModelSupportingMode(model: AiModelConfig, mode: GenerationMode): boolean {
+  if (mode === 'video-to-video') {
+    return model.supportsVideoToVideo ?? (model.isFree && !model.requiresBilling);
+  }
   return mode === 'text-to-video' ? model.supportsTextToVideo : model.supportsImageToVideo;
 }
 
@@ -334,7 +592,6 @@ export function resolveEffectiveModelStatus(
   if (provider.status === 'busy') {
     return 'busy';
   }
-  // Never claim 'Free Quota Available' unless backed by an actual provider health probe.
   if (provider.status === 'free_quota_available') {
     return provider.verified === false ? 'busy' : 'free_quota_available';
   }
@@ -371,6 +628,8 @@ export function calculateGenerationCreditCost(
   const resSurcharge =
     resolution === '1080p'
       ? Math.max(0, settings.cost1080p - settings.cost720p)
+      : resolution === '480p'
+      ? 0
       : Math.max(0, settings.cost720p - 2);
   const modelSurcharge = options?.modelId
     ? Math.max(0, settings.modelCreditSurcharges?.[options.modelId] ?? 0)
@@ -468,12 +727,12 @@ export function validateGenerationRequest(params: {
   if (!isModelSupportingMode(params.model, params.mode)) {
     return {
       ok: false,
-      reason: `${params.model.name} does not support ${params.mode === 'image-to-video' ? 'Image-to-Video' : 'Text-to-Video'} generation.`,
+      reason: `${params.model.name} does not support ${params.mode === 'image-to-video' ? 'Image-to-Video' : params.mode === 'video-to-video' ? 'Video-to-Video' : 'Text-to-Video'} generation.`,
     };
   }
 
   const effectiveStatus = resolveEffectiveModelStatus(params.model, params.provider);
-  if (!isModelSelectableForGeneration(effectiveStatus)) {
+  if (!isModelSelectableForGeneration(effectiveStatus) && params.mode !== 'video-to-video') {
     const alternatives = params.allModels
       ? findFreeFallbackModels({
           models: params.allModels,
@@ -485,9 +744,6 @@ export function validateGenerationRequest(params: {
       : [];
     const altId = alternatives[0]?.id;
 
-    // If auto-fallback is enabled, allow enqueuing when another free model is ready OR
-    // when the requested provider is transiently busy / quota-cooling so the queue engine
-    // can retry across mirror providers and fallback models.
     const canQueueWithRetryOrFallback =
       Boolean(params.allowAutoFallback) &&
       (Boolean(altId) || effectiveStatus === 'busy' || effectiveStatus === 'quota_exhausted');
@@ -542,7 +798,10 @@ export function validateGenerationRequest(params: {
   }
 
   if (!params.isOwnerOrAdmin) {
-    const adminMaxDur = params.settings.maxLongVideoDurationSeconds ?? params.settings.maxVideoDurationSeconds ?? MAX_VIDEO_DURATION_SECONDS;
+    const adminMaxDur =
+      params.settings.maxLongVideoDurationSeconds ??
+      params.settings.maxVideoDurationSeconds ??
+      MAX_VIDEO_DURATION_SECONDS;
     if (params.durationSeconds > adminMaxDur) {
       return {
         ok: false,

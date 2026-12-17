@@ -1,11 +1,21 @@
-import { ArrowRight, CheckCircle2, Film, ImagePlus, ShieldCheck } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Film,
+  Image as ImageIcon,
+  Mic,
+  Scissors,
+  ShieldCheck,
+  UserCheck,
+} from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
-import type { AppRoute, CinematicStyleId } from '../types/studio';
+import type { AppRoute, CinematicStyleId, StudioNavigationOptions } from '../types/studio';
 import { DeveloperBranding } from '../components/DeveloperBranding';
 import { isModelSelectableForGeneration } from '../utils/studioLogic';
 
 interface HomePageProps {
-  onNavigate: (route: AppRoute, options?: { style?: CinematicStyleId }) => void;
+  onNavigate: (route: AppRoute, options?: StudioNavigationOptions) => void;
 }
 
 const SHOWCASE_FRAMES: {
@@ -20,10 +30,10 @@ const SHOWCASE_FRAMES: {
     title: 'Realistic Cinematic & Facial Detail',
     style: 'Realistic Cinematic',
     styleId: 'realistic-cinematic',
-    specs: '35mm Anamorphic · Natural Lighting · 720p / 1080p',
+    specs: '35mm Anamorphic · Natural Lighting · 480p / 720p / 1080p',
     image: '/src/assets/images/showcase_realistic_portrait_1797250183083.jpg',
     description:
-      'Consistent facial skin texture, authentic eye reflections, and subtle natural hand movement under motivated daylight.',
+      'Strict character identity lock, authentic skin texture, and natural eye catchlights without unrelated extra people.',
   },
   {
     title: 'Large-Scale Science Fiction Environments',
@@ -32,25 +42,69 @@ const SHOWCASE_FRAMES: {
     specs: 'IMAX Framing · Atmospheric Depth · Physically Based Mist',
     image: '/src/assets/images/showcase_scifi_horizon_1797250184246.jpg',
     description:
-      'Grounded terrain textures, specular suit reflections, and steady wide-angle tracking camera motion.',
+      'Grounded terrain textures, specular reflections, and steady camera dolly tracking controls.',
   },
   {
-    title: 'Theatrical Anime Motion',
+    title: 'Theatrical Anime & Educational Biology',
     style: 'Anime',
     styleId: 'anime',
-    specs: '24fps Cel Lighting · Ocean Reflections · Consistent Linework',
+    specs: '24fps Cel Lighting · Trilingual Narration · Subtitles',
     image: '/src/assets/images/showcase_anime_train_1797250184495.jpg',
     description:
-      'Hand-painted atmospheric skies and smooth architectural tracking shots across complex coastal environments.',
+      'Expressive 2D/3D storytelling paired with Hindi, Bengali, and English voiceover synthesis and BGM balancing.',
   },
   {
-    title: 'High-Speed Commercial Product',
+    title: 'High-Speed Commercial & Character Reels',
     style: 'Professional Commercial',
     styleId: 'professional-commercial',
-    specs: 'Macro Lens · Studio Rim Light · Fluid Droplet Physics',
+    specs: 'Macro Lens · Studio Rim Light · Multi-Track Editor',
     image: '/src/assets/images/showcase_commercial_product_1797250186733.jpg',
     description:
-      'Crisp specular highlights on brushed metal and accurate water droplet physics for commercial product reels.',
+      'Crisp specular highlights and seamless Video Editor transitions across generated scenes and local MP4 clips.',
+  },
+];
+
+const PLATFORM_MODULES: {
+  route: AppRoute;
+  title: string;
+  subtitle: string;
+  icon: typeof Film;
+}[] = [
+  {
+    route: 'studio',
+    title: 'AI Video Studio',
+    subtitle: 'Text-to-Video, Image-to-Video & Video-to-Video up to 20m 50s with camera & lighting presets.',
+    icon: Film,
+  },
+  {
+    route: 'image-studio',
+    title: 'AI Image Studio',
+    subtitle: 'Text-to-Image & Image-to-Image portraits, anime, 3D renders, and biology textbook illustrations.',
+    icon: ImageIcon,
+  },
+  {
+    route: 'audio-studio',
+    title: 'Voice, Audio & Subtitles',
+    subtitle: 'Hindi, Bengali & English male/female speech synthesis, procedural BGM/SFX, and timed .srt subtitles.',
+    icon: Mic,
+  },
+  {
+    route: 'character-studio',
+    title: 'Character & Lip-Sync Avatars',
+    subtitle: 'Create locked fictional adult characters and generate synchronized talking-avatar MP4 clips.',
+    icon: UserCheck,
+  },
+  {
+    route: 'education-studio',
+    title: 'Human Anatomy Education',
+    subtitle: 'Interactive adult male/female & reproductive systems, cycle curves, fetal stages, and 3D viewer.',
+    icon: BookOpen,
+  },
+  {
+    route: 'video-editor',
+    title: 'Multi-Track Video Editor',
+    subtitle: 'Trim, adjust playback speed, mix voice/BGM audio, burn captions, and export FFmpeg MP4.',
+    icon: Scissors,
   },
 ];
 
@@ -70,16 +124,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <DeveloperBranding variant="hero" />
 
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08] [text-wrap:balance]">
-              Cinematic AI Video Generation Without Subscriptions
+              Complete Free AI Video, Image &amp; Audio Studio
             </h1>
 
             <p className="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-xl">
-              Generate high-craft Text-to-Video and Image-to-Video clips powered by open-source video
-              models and compatible free inference APIs. Every user receives{' '}
+              Create synchronized AI videos, HD character portraits, Hindi/Bengali/English
+              voiceovers, talking avatars, and scientific biology animations using free open-source
+              infrastructure. Start with{' '}
               <span className="text-white font-semibold tabular-nums">
                 {settings.newUserFreeCredits} free credits
               </span>{' '}
-              on signup plus{' '}
+              plus{' '}
               <span className="text-white font-semibold tabular-nums">
                 +{settings.dailyLoginBonusCredits} daily login credits
               </span>
@@ -98,28 +153,24 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('image-to-video')}
+                onClick={() => onNavigate('image-studio')}
                 className="px-5 py-3 rounded-lg border border-white/15 bg-[#12141A] text-white font-medium text-sm hover:bg-white/5 transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
               >
-                <ImagePlus className="w-4 h-4 text-zinc-300" />
-                <span>Animate an Image</span>
+                <ImageIcon className="w-4 h-4 text-zinc-300" />
+                <span>Open Image Studio</span>
               </button>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-400 pt-1">
-              <span>Native 720p HD &amp; 1080p Full HD</span>
+              <span>480p · 720p HD · 1080p Full HD</span>
               <span aria-hidden="true" className="hidden sm:inline text-zinc-600">
                 ·
               </span>
-              <span>9:16, 16:9, 1:1 &amp; 4:5 Framing</span>
+              <span>Hindi, Bengali &amp; English Voice + Lip-Sync</span>
               <span aria-hidden="true" className="hidden sm:inline text-zinc-600">
                 ·
               </span>
-              <span>1s–60s Shorts · Up to 20m 50s Multi-Scene MP4</span>
-              <span aria-hidden="true" className="hidden sm:inline text-zinc-600">
-                ·
-              </span>
-              <span>100% Credit Refund on Failure</span>
+              <span>Human Anatomy Education</span>
             </div>
           </div>
 
@@ -135,7 +186,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div>
                   <p className="text-xs text-zinc-300">
-                    LTX-Video · Wan 2.1 · CogVideoX-5B · HunyuanVideo (100% Free-Only)
+                    LTX-Video · Wan 2.1 · CogVideoX-5B · HunyuanVideo · FLUX.1
                   </p>
                   <p className="text-sm font-semibold text-white mt-1">
                     {availableModelsCount > 0
@@ -170,15 +221,41 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </p>
           </div>
           <div className="space-y-1">
-            <p className="text-xs text-zinc-400">720p HD / 1080p Full HD</p>
-            <p className="font-display text-2xl font-bold text-white tabular-nums">
-              from 5 cr (1–5s)
-            </p>
+            <p className="text-xs text-zinc-400">Audio &amp; Lip-Sync QA</p>
+            <p className="font-display text-2xl font-bold text-white">Pre-Publish Audit</p>
           </div>
           <div className="space-y-1">
             <p className="text-xs text-zinc-400">Failed Job Protection</p>
             <p className="font-display text-2xl font-bold text-emerald-400">100% Refunded</p>
           </div>
+        </div>
+      </section>
+
+      {/* Six Integrated Studios */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+        <div className="space-y-2 max-w-2xl">
+          <p className="text-xs font-medium text-amber-400">Unified Creative Workspace</p>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+            Six Specialized AI Studios in One Free Platform
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {PLATFORM_MODULES.map((mod) => {
+            const Icon = mod.icon;
+            return (
+              <button
+                key={mod.route}
+                type="button"
+                onClick={() => onNavigate(mod.route)}
+                className="text-left rounded-xl border border-white/10 bg-[#12141A] hover:border-amber-500/50 p-5 space-y-2.5 transition-colors"
+              >
+                <Icon className="w-5 h-5 text-amber-400" />
+                <h3 className="font-display text-base font-semibold text-white">{mod.title}</h3>
+                <p className="text-xs text-zinc-400 leading-relaxed">{mod.subtitle}</p>
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -188,7 +265,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <div className="space-y-2 max-w-2xl">
             <p className="text-xs font-medium text-amber-400">Production Pipeline</p>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
-              Twelve Cinematic Styles &amp; Honest Native Resolutions
+              Eighteen Cinematic &amp; Educational Styles
             </h2>
           </div>
           <button
@@ -240,21 +317,22 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="rounded-2xl border border-white/10 bg-[#12141A] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
-              Transparent Free Infrastructure &amp; Fair Queueing
+              Character Accuracy, Synchronized Audio &amp; Transparent QA
             </h2>
             <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
-              We never claim unlimited free GPU generation or artificially upscale lower-resolution
-              outputs to 1080p. Each model displays its true native resolution, aspect ratios,
-              provider configuration status, and daily quota.
+              Every dialogue prompt runs through strict character-lock enforcement so only the exact
+              requested characters appear. Spoken voiceovers in Hindi, Bengali, or English are
+              synthesized, mixed with balanced BGM, and verified by FFmpeg audio stream inspection
+              before marking any render complete.
             </p>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-sm text-zinc-300">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <span>Server-validated credit reservation &amp; automatic failure refunds</span>
+                <span>Exact character identity lock without random substitutions</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <span>Duplicate-request &amp; per-minute rate limit protection</span>
+                <span>Automatic Hindi, Bengali &amp; English narration + .srt subtitles</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
@@ -262,7 +340,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </li>
               <li className="flex items-start gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <span>Firebase Authentication &amp; strict Firestore access control</span>
+                <span>100% Free-Only enforcement with zero credit cards or hidden billing</span>
               </li>
             </ul>
           </div>
@@ -270,11 +348,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <div className="lg:col-span-5 rounded-xl border border-white/10 bg-[#090A0D] p-6 space-y-4">
             <p className="text-xs text-zinc-400">Start Creating</p>
             <h3 className="font-display text-xl font-semibold text-white">
-              Ready to render your first AI scene?
+              Ready to direct your next AI project?
             </h3>
             <p className="text-xs text-zinc-400 leading-relaxed">
-              Sign in with Google or email to unlock {settings.newUserFreeCredits} starter credits and
-              track your asynchronous queue jobs in real time.
+              Explore our video generator, biology anatomy sandbox, character avatar studio, or
+              FFmpeg timeline editor in one workspace.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <button
@@ -286,10 +364,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('free-plan')}
+                onClick={() => onNavigate('education-studio')}
                 className="px-4 py-2.5 rounded-lg border border-white/15 text-sm text-zinc-200 hover:bg-white/5 transition-colors"
               >
-                View Free Plan
+                Explore Biology Studio
               </button>
             </div>
           </div>

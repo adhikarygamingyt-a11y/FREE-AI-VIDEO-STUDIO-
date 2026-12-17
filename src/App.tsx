@@ -12,12 +12,23 @@ import { FreePlanPage } from './pages/FreePlanPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { AboutPage, ContactPage, PrivacyPage, TermsPage } from './pages/StaticPages';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
-import type { AppRoute, CinematicStyleId } from './types/studio';
+import { ImageStudioPage } from './pages/ImageStudioPage';
+import { AudioStudioPage } from './pages/AudioStudioPage';
+import { CharacterStudioPage } from './pages/CharacterStudioPage';
+import { EducationStudioPage } from './pages/EducationStudioPage';
+import { VideoEditorPage } from './pages/VideoEditorPage';
+import type { AppRoute, StudioNavigationOptions } from './types/studio';
 
 const ROUTE_PATHS: Record<AppRoute, string> = {
   home: '/',
   studio: '/studio',
   'image-to-video': '/image-to-video',
+  'video-to-video': '/video-to-video',
+  'image-studio': '/image-studio',
+  'audio-studio': '/audio-studio',
+  'character-studio': '/character-studio',
+  'education-studio': '/education-studio',
+  'video-editor': '/video-editor',
   creations: '/creations',
   models: '/models',
   'free-plan': '/free-plan',
@@ -39,7 +50,7 @@ function StudioShell() {
   const [route, setRoute] = useState<AppRoute>(() =>
     resolveRouteFromPath(typeof window !== 'undefined' ? window.location.pathname : '/')
   );
-  const [presetStyle, setPresetStyle] = useState<CinematicStyleId | undefined>(undefined);
+  const [navOptions, setNavOptions] = useState<StudioNavigationOptions>({});
   const { toastMessage } = useAuth();
 
   useEffect(() => {
@@ -51,10 +62,8 @@ function StudioShell() {
   }, []);
 
   const navigate = useCallback(
-    (nextRoute: AppRoute, options?: { style?: CinematicStyleId }) => {
-      if (options?.style) {
-        setPresetStyle(options.style);
-      }
+    (nextRoute: AppRoute, options?: StudioNavigationOptions) => {
+      setNavOptions(options ?? {});
       setRoute(nextRoute);
       const nextPath = ROUTE_PATHS[nextRoute] || '/';
       if (window.location.pathname !== nextPath) {
@@ -70,9 +79,60 @@ function StudioShell() {
       case 'home':
         return <HomePage onNavigate={navigate} />;
       case 'studio':
-        return <StudioPage initialMode="text-to-video" initialStyle={presetStyle} onNavigate={navigate} />;
+        return (
+          <StudioPage
+            initialMode="text-to-video"
+            initialStyle={navOptions.style}
+            initialPrompt={navOptions.prompt}
+            initialCharacterId={navOptions.characterId}
+            initialExtendGenId={navOptions.extendGenId}
+            initialWorkflowPreset={navOptions.workflowPreset}
+            onNavigate={navigate}
+          />
+        );
       case 'image-to-video':
-        return <StudioPage initialMode="image-to-video" initialStyle={presetStyle} onNavigate={navigate} />;
+        return (
+          <StudioPage
+            initialMode="image-to-video"
+            initialStyle={navOptions.style}
+            initialPrompt={navOptions.prompt}
+            initialImageUrl={navOptions.imageUrl}
+            initialImageName={navOptions.imageName}
+            initialCharacterId={navOptions.characterId}
+            initialExtendGenId={navOptions.extendGenId}
+            initialWorkflowPreset={navOptions.workflowPreset}
+            onNavigate={navigate}
+          />
+        );
+      case 'video-to-video':
+        return (
+          <StudioPage
+            initialMode="video-to-video"
+            initialStyle={navOptions.style}
+            initialPrompt={navOptions.prompt}
+            initialCharacterId={navOptions.characterId}
+            initialExtendGenId={navOptions.extendGenId}
+            initialWorkflowPreset={navOptions.workflowPreset ?? 'ai-edit'}
+            onNavigate={navigate}
+          />
+        );
+      case 'image-studio':
+        return (
+          <ImageStudioPage
+            initialPrompt={navOptions.prompt}
+            initialStyle={navOptions.imageStyle}
+            initialCharacterId={navOptions.characterId}
+            onNavigate={navigate}
+          />
+        );
+      case 'audio-studio':
+        return <AudioStudioPage />;
+      case 'character-studio':
+        return <CharacterStudioPage onNavigate={navigate} />;
+      case 'education-studio':
+        return <EducationStudioPage onNavigate={navigate} />;
+      case 'video-editor':
+        return <VideoEditorPage initialGenId={navOptions.editorGenId} />;
       case 'creations':
         return <CreationsPage onNavigate={navigate} />;
       case 'models':

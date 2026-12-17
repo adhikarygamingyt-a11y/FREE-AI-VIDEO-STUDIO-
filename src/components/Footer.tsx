@@ -16,69 +16,68 @@ export function Footer({ onNavigate }: FooterProps) {
           <div className="space-y-3 md:col-span-1">
             <h2 className="font-display text-base font-bold text-white">FREE AI VIDEO STUDIO</h2>
             <p className="text-xs text-zinc-400 leading-relaxed">
-              Open-source and free-tier AI video generation studio built around honest hardware
-              capabilities, daily credit resets, and transparent inference quotas.
+              Multi-modal open-source AI platform for video generation, HD image synthesis,
+              trilingual Hindi/Bengali/English narration, lip-sync avatars, and interactive biology
+              anatomy education.
             </p>
           </div>
 
           <div className="space-y-2.5">
-            <h3 className="text-xs font-semibold text-zinc-200">Studio Tools</h3>
+            <h3 className="text-xs font-semibold text-zinc-200">Studio Suite</h3>
             <ul className="space-y-1.5 text-xs text-zinc-400">
               <li>
-                <button type="button" onClick={() => onNavigate('home')} className="hover:text-white">
-                  Home
-                </button>
-              </li>
-              <li>
                 <button type="button" onClick={() => onNavigate('studio')} className="hover:text-white">
-                  AI Video Generator
+                  AI Video Generator (T2V / I2V / V2V)
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('image-to-video')}
-                  className="hover:text-white"
-                >
-                  Image-to-Video
+                <button type="button" onClick={() => onNavigate('image-studio')} className="hover:text-white">
+                  AI Image Generator
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('creations')}
-                  className="hover:text-white"
-                >
-                  My Creations
+                <button type="button" onClick={() => onNavigate('audio-studio')} className="hover:text-white">
+                  Audio, Voice &amp; Subtitles
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate('character-studio')} className="hover:text-white">
+                  Character &amp; Avatar Studio
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate('video-editor')} className="hover:text-white">
+                  Timeline Video Editor
                 </button>
               </li>
             </ul>
           </div>
 
           <div className="space-y-2.5">
-            <h3 className="text-xs font-semibold text-zinc-200">Infrastructure & Plan</h3>
+            <h3 className="text-xs font-semibold text-zinc-200">Education &amp; Infrastructure</h3>
             <ul className="space-y-1.5 text-xs text-zinc-400">
               <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('education-studio')}
+                  className="hover:text-white"
+                >
+                  Human Anatomy &amp; Reproduction
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate('creations')} className="hover:text-white">
+                  Creator Dashboard
+                </button>
+              </li>
+              <li>
                 <button type="button" onClick={() => onNavigate('models')} className="hover:text-white">
-                  AI Models
+                  AI Models &amp; Quotas
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('free-plan')}
-                  className="hover:text-white"
-                >
-                  Free Plan
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('profile')}
-                  className="hover:text-white"
-                >
-                  User Profile
+                <button type="button" onClick={() => onNavigate('free-plan')} className="hover:text-white">
+                  100% Free Plan
                 </button>
               </li>
               {isAdmin && (
@@ -96,7 +95,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           <div className="space-y-2.5">
-            <h3 className="text-xs font-semibold text-zinc-200">Company & Legal</h3>
+            <h3 className="text-xs font-semibold text-zinc-200">Company &amp; Legal</h3>
             <ul className="space-y-1.5 text-xs text-zinc-400">
               <li>
                 <button type="button" onClick={() => onNavigate('about')} className="hover:text-white">
@@ -104,20 +103,12 @@ export function Footer({ onNavigate }: FooterProps) {
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('contact')}
-                  className="hover:text-white"
-                >
+                <button type="button" onClick={() => onNavigate('contact')} className="hover:text-white">
                   Contact Us
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('privacy')}
-                  className="hover:text-white"
-                >
+                <button type="button" onClick={() => onNavigate('privacy')} className="hover:text-white">
                   Privacy Policy
                 </button>
               </li>

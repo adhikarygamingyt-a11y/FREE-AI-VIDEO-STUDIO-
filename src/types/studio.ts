@@ -1,7 +1,9 @@
-export type VideoResolution = '720p' | '1080p';
+export type VideoResolution = '480p' | '720p' | '1080p';
 export type AspectRatio = '16:9' | '9:16' | '1:1' | '4:5';
-export type GenerationMode = 'text-to-video' | 'image-to-video';
+export type GenerationMode = 'text-to-video' | 'image-to-video' | 'video-to-video';
 export type GenerationStatus = 'queued' | 'processing' | 'completed' | 'failed';
+export type StudioLanguage = 'en-US' | 'hi-IN' | 'bn-IN';
+export type VoiceGender = 'female' | 'male';
 
 export type ModelStatus =
   | 'available'
@@ -43,7 +45,78 @@ export type CinematicStyleId =
   | 'professional-commercial'
   | 'nature-wildlife'
   | 'historical-cinematic'
-  | 'educational-animation';
+  | 'educational-animation'
+  | 'action'
+  | 'horror'
+  | 'comedy'
+  | 'romance'
+  | 'pregnancy-fetal'
+  | 'anatomy-3d';
+
+export type ImageStyleId =
+  | 'realistic-character'
+  | 'cinematic-portrait'
+  | 'fashion-artistic'
+  | 'fantasy'
+  | 'anime'
+  | 'cartoon'
+  | '3d-render'
+  | 'anatomy-medical'
+  | 'reproductive-anatomy';
+
+export type GenerationStage =
+  | 'waiting_in_queue'
+  | 'initializing'
+  | 'generating_video'
+  | 'processing_audio'
+  | 'final_rendering'
+  | 'completed'
+  | 'failed';
+
+export type VideoQualityMode = 'fast' | 'high';
+
+export type VideoWorkflowPreset =
+  | 'standard'
+  | 'cinematic-film'
+  | 'story-to-video'
+  | 'first-last-frame'
+  | 'multi-reference'
+  | 'character-reference'
+  | 'style-reference'
+  | 'product-reference'
+  | 'extend-video'
+  | 'ai-edit';
+
+export type CameraMovementId =
+  | 'auto'
+  | 'zoom-in'
+  | 'zoom-out'
+  | 'pan-left'
+  | 'pan-right'
+  | 'tilt-up'
+  | 'tilt-down'
+  | 'dolly-in'
+  | 'dolly-out'
+  | 'tracking-follow'
+  | 'drone-shot'
+  | 'close-up-macro'
+  | 'wide-angle'
+  | 'cinematic-movement'
+  | 'first-person-view'
+  | 'third-person-view'
+  | 'static-locked'
+  | 'smooth-dolly'
+  | 'pan-sweep'
+  | 'aerial-crane';
+
+export type LightingPresetId =
+  | 'auto'
+  | 'natural-daylight'
+  | 'golden-hour'
+  | 'studio-softbox'
+  | 'moody-low-key'
+  | 'dramatic-chiaroscuro'
+  | 'clinical-clean';
 
 export interface VideoStylePreset {
   id: CinematicStyleId;
@@ -71,6 +144,43 @@ export interface VideoSceneRecord {
   errorMessage?: string;
 }
 
+export interface DialogueLineSpec {
+  speaker: string;
+  gender: VoiceGender;
+  language: StudioLanguage;
+  text: string;
+  emotion?: string;
+}
+
+export interface PromptDirectorBrief {
+  requestedCharacters: string[];
+  forbiddenAdditions: string[];
+  dialogueLines: DialogueLineSpec[];
+  hasSpokenDialogue: boolean;
+  isTalkingFaceClip: boolean;
+  actionSummary: string;
+  environmentSummary: string;
+  bgmMood: 'none' | 'cinema-drama' | 'action-pulse' | 'horror-suspense' | 'comedy-light' | 'romantic-warm' | 'educational-calm' | 'train-rails' | 'nature-wind';
+  sfxCues: string[];
+  unsupportedWarnings: string[];
+  lockedPrompt: string;
+}
+
+export interface QualityControlReport {
+  checkedAt: string;
+  correctCharactersPresent: boolean;
+  noUnwantedCharacters: boolean;
+  requestedActionsPerformed: boolean;
+  dialogueIncluded: boolean;
+  audioWorking: boolean;
+  lipSyncStatus: 'verified_applied' | 'narration_voiceover' | 'not_applicable' | 'unavailable_limitation';
+  lipSyncDetail: string;
+  audioPeakDb?: number;
+  audioStreamCount: number;
+  overallPass: boolean;
+  notes: string[];
+}
+
 export interface AiModelConfig {
   id: string;
   name: string;
@@ -81,6 +191,7 @@ export interface AiModelConfig {
   requiresBilling: boolean;
   supportsTextToVideo: boolean;
   supportsImageToVideo: boolean;
+  supportsVideoToVideo?: boolean;
   supportedResolutions: VideoResolution[];
   maxResolution: VideoResolution;
   supportedAspectRatios: AspectRatio[];
@@ -191,10 +302,33 @@ export interface CreditTransactionRecord {
 export interface VideoGenerationRecord {
   id: string;
   userId: string;
+  projectTitle?: string;
   mode: GenerationMode;
+  workflowPreset?: VideoWorkflowPreset;
   prompt: string;
   enhancedPrompt: string;
   style: CinematicStyleId;
+  cameraMovement?: CameraMovementId;
+  lightingPreset?: LightingPresetId;
+  qualityMode?: VideoQualityMode;
+  includeAudio?: boolean;
+  variationCount?: number;
+  seed?: number;
+  voiceConsentConfirmed?: boolean;
+  editInstruction?: string;
+  referenceImagesCount?: number;
+  extendFromGenerationId?: string;
+  characterId?: string;
+  characterName?: string;
+  dialogueLanguage?: StudioLanguage;
+  dialogueGender?: VoiceGender;
+  dialogueScript?: string;
+  includeBgm?: boolean;
+  enableLipSync?: boolean;
+  directorBrief?: PromptDirectorBrief;
+  qualityControl?: QualityControlReport;
+  subtitleSrt?: string;
+  audioTrackId?: string;
   modelId: string;
   modelName: string;
   originalModelId?: string;
@@ -205,12 +339,19 @@ export interface VideoGenerationRecord {
   resolution: VideoResolution;
   aspectRatio: AspectRatio;
   durationSeconds: number;
+  actualDurationSeconds?: number;
   sourceImageName?: string;
   status: GenerationStatus;
+  generationStage?: GenerationStage;
   progressPercent: number;
+  progressIndeterminate?: boolean;
   totalScenes?: number;
   completedScenes?: number;
   estimatedGenerationSeconds?: number;
+  estimatedRemainingSeconds?: number;
+  processingStartedAt?: string;
+  completedAt?: string;
+  processingTimeSeconds?: number;
   scenes?: VideoSceneRecord[];
   downloadCount?: number;
   lastDownloadedAt?: string;
@@ -222,6 +363,70 @@ export interface VideoGenerationRecord {
   errorMessage?: string;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface GeneratedImageRecord {
+  id: string;
+  userId: string;
+  mode: 'text-to-image' | 'image-to-image';
+  prompt: string;
+  style: ImageStyleId;
+  aspectRatio: AspectRatio;
+  width: number;
+  height: number;
+  providerId: string;
+  modelName: string;
+  imageUrl: string;
+  sourceFileName?: string;
+  characterId?: string;
+  downloadCount: number;
+  createdAt: string;
+}
+
+export interface AudioTrackRecord {
+  id: string;
+  userId: string;
+  kind: 'tts' | 'bgm-sfx' | 'dialogue-mix';
+  title: string;
+  text?: string;
+  language: StudioLanguage;
+  gender: VoiceGender;
+  voiceName: string;
+  stylePrompt?: string;
+  durationSeconds: number;
+  audioUrl: string;
+  subtitleSrt?: string;
+  subtitleVtt?: string;
+  createdAt: string;
+}
+
+export interface AiCharacterRecord {
+  id: string;
+  userId: string;
+  name: string;
+  gender: 'female' | 'male' | 'non-binary';
+  ageGroup: string;
+  facialFeatures: string;
+  hairStyle: string;
+  outfit: string;
+  background: string;
+  voiceGender: VoiceGender;
+  preferredLanguage: StudioLanguage;
+  style: ImageStyleId;
+  portraitImageId?: string;
+  portraitUrl?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ModerationEventRecord {
+  id: string;
+  userId?: string;
+  surface: 'video' | 'image' | 'audio' | 'character' | 'education';
+  promptSnippet: string;
+  category: string;
+  reason: string;
+  createdAt: string;
 }
 
 export interface GenerationQueueRecord {
@@ -267,10 +472,38 @@ export interface ContactMessageRecord {
   createdAt: string;
 }
 
+export interface VideoEditorClipInput {
+  sourceType: 'generation' | 'upload';
+  generationId?: string;
+  trimStartSec?: number;
+  trimEndSec?: number;
+  speed?: number;
+}
+
+export interface VideoEditorExportRequest {
+  title: string;
+  clips: VideoEditorClipInput[];
+  transition?: 'none' | 'fade' | 'wipeleft' | 'dissolve' | 'slideleft';
+  transitionDuration?: number;
+  resolution?: VideoResolution;
+  voiceAudioId?: string;
+  voiceVolume?: number;
+  bgmAudioId?: string;
+  bgmVolume?: number;
+  overlayText?: string;
+  subtitleText?: string;
+}
+
 export type AppRoute =
   | 'home'
   | 'studio'
   | 'image-to-video'
+  | 'video-to-video'
+  | 'image-studio'
+  | 'audio-studio'
+  | 'character-studio'
+  | 'education-studio'
+  | 'video-editor'
   | 'creations'
   | 'models'
   | 'free-plan'
@@ -280,3 +513,16 @@ export type AppRoute =
   | 'privacy'
   | 'terms'
   | 'admin';
+
+export interface StudioNavigationOptions {
+  style?: CinematicStyleId;
+  imageStyle?: ImageStyleId;
+  prompt?: string;
+  imageUrl?: string;
+  imageName?: string;
+  characterId?: string;
+  editorGenId?: string;
+  extendGenId?: string;
+  workflowPreset?: VideoWorkflowPreset;
+}
+

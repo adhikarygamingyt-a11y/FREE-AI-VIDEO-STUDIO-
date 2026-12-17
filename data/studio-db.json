@@ -11,25 +11,547 @@
       "notificationsEnabled": true,
       "preferredStyle": "realistic-cinematic",
       "createdAt": "2026-12-16T12:50:46.332Z",
-      "updatedAt": "2026-12-16T12:50:46.332Z"
+      "updatedAt": "2026-12-17T13:28:06.684Z"
     }
   },
   "user_credits": {
     "P8CSWIwxUfSdgEp3XM28SStBvBh1": {
       "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
-      "balance": 100,
+      "balance": 105,
       "reservedCredits": 0,
       "dailyRemaining": 10,
       "dailyGenerationsUsed": 0,
-      "lastDailyResetDate": "2026-12-16",
-      "totalEarned": 100,
+      "lastDailyResetDate": "2026-12-17",
+      "totalEarned": 105,
       "totalSpent": 0,
-      "updatedAt": "2026-12-16T12:50:46.332Z"
+      "updatedAt": "2026-12-17T13:12:11.992Z"
     }
   },
-  "credit_transactions": [],
-  "video_generations": {},
-  "generation_queue": {},
+  "credit_transactions": [
+    {
+      "id": "tx_1b26e589-c3e",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "generationId": "gen_0f25491ee95f4846",
+      "type": "owner_bypass",
+      "amount": 0,
+      "balanceAfter": 105,
+      "description": "Owner unlimited access — 0 credits required for LTX-Video 0.9.5.",
+      "createdAt": "2026-12-17T13:31:38.174Z"
+    },
+    {
+      "id": "tx_42982b96-cae",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "generationId": "gen_36c30363ad134d47",
+      "type": "owner_bypass",
+      "amount": 0,
+      "balanceAfter": 105,
+      "description": "Owner unlimited access — 0 credits required for LTX-Video 0.9.5.",
+      "createdAt": "2026-12-17T13:28:41.143Z"
+    },
+    {
+      "id": "tx_829a4599-7e0",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "generationId": "gen_974e7f6b37354910",
+      "type": "owner_bypass",
+      "amount": 0,
+      "balanceAfter": 105,
+      "description": "Owner unlimited access — 0 credits required for LTX-Video 0.9.5.",
+      "createdAt": "2026-12-17T13:27:55.173Z"
+    },
+    {
+      "id": "tx_e83925fd-d39",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "generationId": "gen_e3c6452525364985",
+      "type": "owner_bypass",
+      "amount": 0,
+      "balanceAfter": 105,
+      "description": "Owner unlimited access — 0 credits required for LTX-Video 0.9.5.",
+      "createdAt": "2026-12-17T13:27:46.911Z"
+    },
+    {
+      "id": "tx_f0dcad52-2fd",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "generationId": "gen_329c0b94788e4206",
+      "type": "owner_bypass",
+      "amount": 0,
+      "balanceAfter": 105,
+      "description": "Owner unlimited access — 0 credits required for LTX-Video 0.9.5.",
+      "createdAt": "2026-12-17T13:25:55.117Z"
+    },
+    {
+      "id": "tx_912e3ab9-953",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "generationId": "gen_c86880ddeabc4969",
+      "type": "owner_bypass",
+      "amount": 0,
+      "balanceAfter": 105,
+      "description": "Owner unlimited access — 0 credits required for LTX-Video 0.9.5.",
+      "createdAt": "2026-12-17T13:12:11.993Z"
+    }
+  ],
+  "video_generations": {
+    "gen_c86880ddeabc4969": {
+      "id": "gen_c86880ddeabc4969",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "mode": "text-to-video",
+      "prompt": "Jhonny sin's and Mia Khalifa hot and funny video",
+      "enhancedPrompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing.",
+      "style": "realistic-cinematic",
+      "modelId": "ltx-video",
+      "modelName": "LTX-Video 0.9.5",
+      "originalModelId": "ltx-video",
+      "fallbackUsed": false,
+      "autoFallback": true,
+      "providerId": "huggingface-spaces",
+      "resolution": "720p",
+      "aspectRatio": "16:9",
+      "durationSeconds": 45,
+      "status": "completed",
+      "progressPercent": 100,
+      "totalScenes": 3,
+      "completedScenes": 1,
+      "estimatedGenerationSeconds": 105,
+      "scenes": [
+        {
+          "sceneIndex": 1,
+          "title": "Scene 1 of 3",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Establishing opening shot with natural environment framing and coherent character introduction.",
+          "targetSeconds": 6,
+          "status": "completed",
+          "modelId": "ltx-video",
+          "providerId": "huggingface-spaces"
+        },
+        {
+          "sceneIndex": 2,
+          "title": "Scene 2 of 3",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Smooth mid-action camera tracking preserving exact subject appearance, wardrobe, and lighting direction.",
+          "targetSeconds": 6,
+          "status": "failed",
+          "modelId": "ltx-video",
+          "providerId": "huggingface-spaces",
+          "errorMessage": "Free ZeroGPU quota for Lightricks/ltx-video-distilled is temporarily exhausted (120s cooldown)."
+        },
+        {
+          "sceneIndex": 3,
+          "title": "Scene 3 of 3",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Dynamic close-to-medium motion progression with realistic physics and seamless environmental continuity.",
+          "targetSeconds": 6,
+          "status": "failed",
+          "errorMessage": "Skipped due to upstream quota limit."
+        }
+      ],
+      "downloadCount": 0,
+      "creditCost": 0,
+      "creditsReserved": false,
+      "creditsSettled": false,
+      "creditsRefunded": false,
+      "createdAt": "2026-12-17T13:12:11.993Z",
+      "updatedAt": "2026-12-17T13:12:27.021Z",
+      "videoUrl": "/api/videos/gen_c86880ddeabc4969/stream"
+    },
+    "gen_329c0b94788e4206": {
+      "id": "gen_329c0b94788e4206",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "mode": "text-to-video",
+      "prompt": "Jhonny sin's and Mia Khalifa hot and funny video",
+      "enhancedPrompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing.",
+      "style": "realistic-cinematic",
+      "modelId": "ltx-video",
+      "modelName": "LTX-Video 0.9.5",
+      "originalModelId": "ltx-video",
+      "fallbackUsed": false,
+      "autoFallback": true,
+      "providerId": "huggingface-spaces",
+      "resolution": "720p",
+      "aspectRatio": "16:9",
+      "durationSeconds": 1250,
+      "status": "failed",
+      "progressPercent": 0,
+      "totalScenes": 6,
+      "completedScenes": 0,
+      "estimatedGenerationSeconds": 210,
+      "scenes": [
+        {
+          "sceneIndex": 1,
+          "title": "Scene 1 of 6",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Establishing opening shot with natural environment framing and coherent character introduction.",
+          "targetSeconds": 8,
+          "status": "processing",
+          "modelId": "hunyuan-video",
+          "providerId": "huggingface"
+        },
+        {
+          "sceneIndex": 2,
+          "title": "Scene 2 of 6",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Smooth mid-action camera tracking preserving exact subject appearance, wardrobe, and lighting direction.",
+          "targetSeconds": 8,
+          "status": "pending"
+        },
+        {
+          "sceneIndex": 3,
+          "title": "Scene 3 of 6",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Dynamic close-to-medium motion progression with realistic physics and seamless environmental continuity.",
+          "targetSeconds": 8,
+          "status": "pending"
+        },
+        {
+          "sceneIndex": 4,
+          "title": "Scene 4 of 6",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Atmospheric transitional sweep maintaining consistent color palette, depth of field, and light source.",
+          "targetSeconds": 8,
+          "status": "pending"
+        },
+        {
+          "sceneIndex": 5,
+          "title": "Scene 5 of 6",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Steady narrative climax shot with fluid character motion and crisp background detail.",
+          "targetSeconds": 8,
+          "status": "pending"
+        },
+        {
+          "sceneIndex": 6,
+          "title": "Scene 6 of 6",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Resolving closing cinematographic frame with gentle stabilized camera drift.",
+          "targetSeconds": 8,
+          "status": "pending"
+        }
+      ],
+      "downloadCount": 0,
+      "creditCost": 0,
+      "creditsReserved": false,
+      "creditsSettled": false,
+      "creditsRefunded": false,
+      "createdAt": "2026-12-17T13:25:55.117Z",
+      "updatedAt": "2026-12-17T13:26:14.319Z",
+      "errorMessage": "All free GPU providers are currently busy. Please try again later. (Retry in ~2m)"
+    },
+    "gen_e3c6452525364985": {
+      "id": "gen_e3c6452525364985",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "mode": "text-to-video",
+      "prompt": "Jhonny sin's and Mia Khalifa hot and funny video",
+      "enhancedPrompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing.",
+      "style": "realistic-cinematic",
+      "modelId": "ltx-video",
+      "modelName": "LTX-Video 0.9.5",
+      "originalModelId": "ltx-video",
+      "fallbackUsed": false,
+      "autoFallback": true,
+      "providerId": "huggingface-spaces",
+      "resolution": "720p",
+      "aspectRatio": "16:9",
+      "durationSeconds": 1250,
+      "status": "failed",
+      "progressPercent": 0,
+      "totalScenes": 6,
+      "completedScenes": 0,
+      "estimatedGenerationSeconds": 210,
+      "scenes": [
+        {
+          "sceneIndex": 1,
+          "title": "Scene 1 of 6",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Establishing opening shot with natural environment framing and coherent character introduction.",
+          "targetSeconds": 8,
+          "status": "processing",
+          "modelId": "hunyuan-video",
+          "providerId": "huggingface"
+        },
+        {
+          "sceneIndex": 2,
+          "title": "Scene 2 of 6",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Smooth mid-action camera tracking preserving exact subject appearance, wardrobe, and lighting direction.",
+          "targetSeconds": 8,
+          "status": "pending"
+        },
+        {
+          "sceneIndex": 3,
+          "title": "Scene 3 of 6",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Dynamic close-to-medium motion progression with realistic physics and seamless environmental continuity.",
+          "targetSeconds": 8,
+          "status": "pending"
+        },
+        {
+          "sceneIndex": 4,
+          "title": "Scene 4 of 6",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Atmospheric transitional sweep maintaining consistent color palette, depth of field, and light source.",
+          "targetSeconds": 8,
+          "status": "pending"
+        },
+        {
+          "sceneIndex": 5,
+          "title": "Scene 5 of 6",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Steady narrative climax shot with fluid character motion and crisp background detail.",
+          "targetSeconds": 8,
+          "status": "pending"
+        },
+        {
+          "sceneIndex": 6,
+          "title": "Scene 6 of 6",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Resolving closing cinematographic frame with gentle stabilized camera drift.",
+          "targetSeconds": 8,
+          "status": "pending"
+        }
+      ],
+      "downloadCount": 0,
+      "creditCost": 0,
+      "creditsReserved": false,
+      "creditsSettled": false,
+      "creditsRefunded": false,
+      "createdAt": "2026-12-17T13:27:46.910Z",
+      "updatedAt": "2026-12-17T13:27:55.904Z",
+      "errorMessage": "All free GPU providers are currently busy. Please try again later. (Retry in ~10s)"
+    },
+    "gen_974e7f6b37354910": {
+      "id": "gen_974e7f6b37354910",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "mode": "text-to-video",
+      "prompt": "Jhonny sin's and Mia Khalifa hot and funny video",
+      "enhancedPrompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing.",
+      "style": "realistic-cinematic",
+      "modelId": "ltx-video",
+      "modelName": "LTX-Video 0.9.5",
+      "originalModelId": "ltx-video",
+      "fallbackUsed": false,
+      "autoFallback": true,
+      "providerId": "huggingface-spaces",
+      "resolution": "720p",
+      "aspectRatio": "9:16",
+      "durationSeconds": 1250,
+      "status": "failed",
+      "progressPercent": 0,
+      "totalScenes": 6,
+      "completedScenes": 0,
+      "estimatedGenerationSeconds": 210,
+      "scenes": [
+        {
+          "sceneIndex": 1,
+          "title": "Scene 1 of 6",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Establishing opening shot with natural environment framing and coherent character introduction.",
+          "targetSeconds": 8,
+          "status": "processing",
+          "modelId": "hunyuan-video",
+          "providerId": "huggingface"
+        },
+        {
+          "sceneIndex": 2,
+          "title": "Scene 2 of 6",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Smooth mid-action camera tracking preserving exact subject appearance, wardrobe, and lighting direction.",
+          "targetSeconds": 8,
+          "status": "pending"
+        },
+        {
+          "sceneIndex": 3,
+          "title": "Scene 3 of 6",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Dynamic close-to-medium motion progression with realistic physics and seamless environmental continuity.",
+          "targetSeconds": 8,
+          "status": "pending"
+        },
+        {
+          "sceneIndex": 4,
+          "title": "Scene 4 of 6",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Atmospheric transitional sweep maintaining consistent color palette, depth of field, and light source.",
+          "targetSeconds": 8,
+          "status": "pending"
+        },
+        {
+          "sceneIndex": 5,
+          "title": "Scene 5 of 6",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Steady narrative climax shot with fluid character motion and crisp background detail.",
+          "targetSeconds": 8,
+          "status": "pending"
+        },
+        {
+          "sceneIndex": 6,
+          "title": "Scene 6 of 6",
+          "prompt": "Jhonny sin's and Mia Khalifa hot and funny video. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Resolving closing cinematographic frame with gentle stabilized camera drift.",
+          "targetSeconds": 8,
+          "status": "pending"
+        }
+      ],
+      "downloadCount": 0,
+      "creditCost": 0,
+      "creditsReserved": false,
+      "creditsSettled": false,
+      "creditsRefunded": false,
+      "createdAt": "2026-12-17T13:27:55.173Z",
+      "updatedAt": "2026-12-17T13:28:00.062Z",
+      "errorMessage": "All free GPU providers are currently busy. Please try again later. (Retry in ~1s)"
+    },
+    "gen_36c30363ad134d47": {
+      "id": "gen_36c30363ad134d47",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "mode": "text-to-video",
+      "prompt": "A hot couple dirty taking",
+      "enhancedPrompt": "A hot couple dirty taking. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing.",
+      "style": "realistic-cinematic",
+      "modelId": "ltx-video",
+      "modelName": "LTX-Video 0.9.5",
+      "originalModelId": "ltx-video",
+      "fallbackUsed": false,
+      "autoFallback": true,
+      "providerId": "huggingface-spaces",
+      "resolution": "720p",
+      "aspectRatio": "16:9",
+      "durationSeconds": 5,
+      "status": "failed",
+      "progressPercent": 0,
+      "totalScenes": 1,
+      "completedScenes": 0,
+      "estimatedGenerationSeconds": 35,
+      "scenes": [
+        {
+          "sceneIndex": 1,
+          "title": "Primary Scene",
+          "prompt": "A hot couple dirty taking. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing.",
+          "targetSeconds": 5,
+          "status": "processing",
+          "modelId": "hunyuan-video",
+          "providerId": "huggingface"
+        }
+      ],
+      "downloadCount": 0,
+      "creditCost": 0,
+      "creditsReserved": false,
+      "creditsSettled": false,
+      "creditsRefunded": false,
+      "createdAt": "2026-12-17T13:28:41.142Z",
+      "updatedAt": "2026-12-17T13:28:58.387Z",
+      "errorMessage": "All free GPU providers are currently busy. Please try again later. (Retry in ~2m)"
+    },
+    "gen_0f25491ee95f4846": {
+      "id": "gen_0f25491ee95f4846",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "mode": "text-to-video",
+      "prompt": "A hot couple dirty taking",
+      "enhancedPrompt": "A hot couple dirty taking. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing.",
+      "style": "realistic-cinematic",
+      "modelId": "ltx-video",
+      "modelName": "LTX-Video 0.9.5",
+      "originalModelId": "ltx-video",
+      "fallbackUsed": false,
+      "autoFallback": true,
+      "providerId": "huggingface-spaces",
+      "resolution": "720p",
+      "aspectRatio": "16:9",
+      "durationSeconds": 60,
+      "status": "failed",
+      "progressPercent": 0,
+      "totalScenes": 3,
+      "completedScenes": 0,
+      "estimatedGenerationSeconds": 105,
+      "scenes": [
+        {
+          "sceneIndex": 1,
+          "title": "Scene 1 of 3",
+          "prompt": "A hot couple dirty taking. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Establishing opening shot with natural environment framing and coherent character introduction.",
+          "targetSeconds": 8,
+          "status": "processing",
+          "modelId": "hunyuan-video",
+          "providerId": "huggingface"
+        },
+        {
+          "sceneIndex": 2,
+          "title": "Scene 2 of 3",
+          "prompt": "A hot couple dirty taking. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Smooth mid-action camera tracking preserving exact subject appearance, wardrobe, and lighting direction.",
+          "targetSeconds": 8,
+          "status": "pending"
+        },
+        {
+          "sceneIndex": 3,
+          "title": "Scene 3 of 3",
+          "prompt": "A hot couple dirty taking. Style and cinematography: 35mm anamorphic cinema film, realistic human facial details, natural body movement, physically accurate lighting and shadows, fine surface textures, smooth stabilized dolly camera motion, consistent temporal framing. — Dynamic close-to-medium motion progression with realistic physics and seamless environmental continuity.",
+          "targetSeconds": 8,
+          "status": "pending"
+        }
+      ],
+      "downloadCount": 0,
+      "creditCost": 0,
+      "creditsReserved": false,
+      "creditsSettled": false,
+      "creditsRefunded": false,
+      "createdAt": "2026-12-17T13:31:38.174Z",
+      "updatedAt": "2026-12-17T13:31:51.873Z",
+      "errorMessage": "All free GPU providers are currently busy. Please try again later. (Retry in ~2m)"
+    }
+  },
+  "generated_images": {},
+  "audio_tracks": {},
+  "ai_characters": {},
+  "moderation_events": [],
+  "generation_queue": {
+    "q_c64b4c4e27fb433b": {
+      "id": "q_c64b4c4e27fb433b",
+      "generationId": "gen_c86880ddeabc4969",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "status": "completed",
+      "position": 1,
+      "attempts": 1,
+      "maxAttempts": 3,
+      "createdAt": "2026-12-17T13:12:11.993Z",
+      "updatedAt": "2026-12-17T13:12:27.021Z"
+    },
+    "q_d024f9751ad44385": {
+      "id": "q_d024f9751ad44385",
+      "generationId": "gen_329c0b94788e4206",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "status": "failed",
+      "position": 1,
+      "attempts": 1,
+      "maxAttempts": 3,
+      "createdAt": "2026-12-17T13:25:55.117Z",
+      "updatedAt": "2026-12-17T13:26:14.319Z"
+    },
+    "q_bb0f0a24aee0400b": {
+      "id": "q_bb0f0a24aee0400b",
+      "generationId": "gen_e3c6452525364985",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "status": "failed",
+      "position": 1,
+      "attempts": 1,
+      "maxAttempts": 3,
+      "createdAt": "2026-12-17T13:27:46.910Z",
+      "updatedAt": "2026-12-17T13:27:55.904Z"
+    },
+    "q_2d521001050b44fe": {
+      "id": "q_2d521001050b44fe",
+      "generationId": "gen_974e7f6b37354910",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "status": "failed",
+      "position": 2,
+      "attempts": 1,
+      "maxAttempts": 3,
+      "createdAt": "2026-12-17T13:27:55.173Z",
+      "updatedAt": "2026-12-17T13:28:00.062Z"
+    },
+    "q_7aea9850570144d2": {
+      "id": "q_7aea9850570144d2",
+      "generationId": "gen_36c30363ad134d47",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "status": "failed",
+      "position": 1,
+      "attempts": 1,
+      "maxAttempts": 3,
+      "createdAt": "2026-12-17T13:28:41.142Z",
+      "updatedAt": "2026-12-17T13:28:58.387Z"
+    },
+    "q_683c60bd13b8402d": {
+      "id": "q_683c60bd13b8402d",
+      "generationId": "gen_0f25491ee95f4846",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "status": "failed",
+      "position": 1,
+      "attempts": 1,
+      "maxAttempts": 3,
+      "createdAt": "2026-12-17T13:31:38.174Z",
+      "updatedAt": "2026-12-17T13:31:51.873Z"
+    }
+  },
   "ai_models": {
     "ltx-video": {
       "id": "ltx-video",
@@ -41,7 +563,9 @@
       "requiresBilling": false,
       "supportsTextToVideo": true,
       "supportsImageToVideo": true,
+      "supportsVideoToVideo": true,
       "supportedResolutions": [
+        "480p",
         "720p"
       ],
       "maxResolution": "720p",
@@ -71,14 +595,14 @@
       "maxDurationSeconds": 1250,
       "nativeClipSeconds": 6,
       "defaultQualityNotes": "Fast open-source T2V & I2V diffusion transformer with fluid camera motion.",
-      "limitationsNote": "Native 720p max (6s native AI clip, extended up to 20m 50s via multi-scene FFmpeg chaining). Runs on free ZeroGPU Spaces, HF_TOKEN, or LTX_API_URL.",
+      "limitationsNote": "Supports 480p and native 720p max (6s native AI clip, extended up to 20m 50s via multi-scene FFmpeg chaining). Runs on free ZeroGPU Spaces, HF_TOKEN, or LTX_API_URL.",
       "quotaInfo": "100% Free ZeroGPU Space / HF Inference or self-hosted Colab/Kaggle GPU",
       "enabled": true,
       "status": "free_quota_available",
       "verified": true,
       "configRequirement": "Free ZeroGPU Space, HF_TOKEN, or LTX_API_URL",
-      "updatedAt": "2026-12-16T12:53:52.344Z",
-      "lastCheckedAt": "2026-12-16T12:53:51.702Z",
+      "updatedAt": "2026-12-17T13:50:42.351Z",
+      "lastCheckedAt": "2026-12-17T13:50:31.991Z",
       "retryAfterSeconds": null,
       "cooldownUntil": null
     },
@@ -92,7 +616,9 @@
       "requiresBilling": false,
       "supportsTextToVideo": true,
       "supportsImageToVideo": true,
+      "supportsVideoToVideo": true,
       "supportedResolutions": [
+        "480p",
         "720p"
       ],
       "maxResolution": "720p",
@@ -121,15 +647,15 @@
       ],
       "maxDurationSeconds": 1250,
       "nativeClipSeconds": 8,
-      "defaultQualityNotes": "Strong human motion, realistic physics, detailed 720p textures.",
-      "limitationsNote": "Native 720p output (8s native AI clip, extended up to 20m 50s via multi-scene FFmpeg chaining). Runs on free ZeroGPU Spaces / HF_TOKEN or WAN_API_URL.",
+      "defaultQualityNotes": "Strong human motion, realistic physics, detailed 480p/720p textures.",
+      "limitationsNote": "Native 480p/720p output (8s native AI clip, extended up to 20m 50s via multi-scene FFmpeg chaining). Runs on free ZeroGPU Spaces / HF_TOKEN or WAN_API_URL.",
       "quotaInfo": "100% Free ZeroGPU Space / HF Inference or self-hosted GPU queue",
       "enabled": true,
       "status": "available",
       "verified": true,
       "configRequirement": "Free ZeroGPU Space, HF_TOKEN, or WAN_API_URL",
-      "updatedAt": "2026-12-16T12:53:52.344Z",
-      "lastCheckedAt": "2026-12-16T12:53:51.709Z",
+      "updatedAt": "2026-12-17T13:50:42.351Z",
+      "lastCheckedAt": "2026-12-17T13:50:32.011Z",
       "retryAfterSeconds": null,
       "cooldownUntil": null
     },
@@ -143,7 +669,9 @@
       "requiresBilling": false,
       "supportsTextToVideo": true,
       "supportsImageToVideo": true,
+      "supportsVideoToVideo": true,
       "supportedResolutions": [
+        "480p",
         "720p"
       ],
       "maxResolution": "720p",
@@ -172,14 +700,14 @@
       "maxDurationSeconds": 1250,
       "nativeClipSeconds": 6,
       "defaultQualityNotes": "Coherent 6-second open-source scene generation and camera motion.",
-      "limitationsNote": "Supports 16:9 and 1:1 at native 720p (6s native AI clip, extended up to 20m 50s via FFmpeg chaining). Uses free ZeroGPU Space, HF_TOKEN, or COGVIDEO_API_URL.",
+      "limitationsNote": "Supports 16:9 and 1:1 at 480p/720p (6s native AI clip, extended up to 20m 50s via FFmpeg chaining). Uses free ZeroGPU Space, HF_TOKEN, or COGVIDEO_API_URL.",
       "quotaInfo": "100% Free ZeroGPU Space / HF Inference or self-hosted GPU queue",
       "enabled": true,
       "status": "free_quota_available",
       "verified": true,
       "configRequirement": "Free ZeroGPU Space, HF_TOKEN, or COGVIDEO_API_URL",
-      "updatedAt": "2026-12-16T12:53:52.344Z",
-      "lastCheckedAt": "2026-12-16T12:53:51.702Z",
+      "updatedAt": "2026-12-17T13:50:42.351Z",
+      "lastCheckedAt": "2026-12-17T13:50:31.991Z",
       "retryAfterSeconds": null,
       "cooldownUntil": null
     },
@@ -193,7 +721,9 @@
       "requiresBilling": false,
       "supportsTextToVideo": true,
       "supportsImageToVideo": false,
+      "supportsVideoToVideo": true,
       "supportedResolutions": [
+        "480p",
         "720p"
       ],
       "maxResolution": "720p",
@@ -223,14 +753,14 @@
       "maxDurationSeconds": 1250,
       "nativeClipSeconds": 8,
       "defaultQualityNotes": "High cinematic realism, consistent lighting, natural character framing.",
-      "limitationsNote": "Text-to-Video only at native 720p (8s native clip, extended up to 20m 50s via FFmpeg chaining). Runs on free ZeroGPU Space, HF_TOKEN, or HUNYUAN_API_URL.",
+      "limitationsNote": "Text-to-Video & V2V at 480p/720p (8s native clip, extended up to 20m 50s via FFmpeg chaining). Runs on free ZeroGPU Space, HF_TOKEN, or HUNYUAN_API_URL.",
       "quotaInfo": "100% Free ZeroGPU Space / HF Inference or HUNYUAN_API_URL",
       "enabled": true,
       "status": "free_quota_available",
       "verified": true,
       "configRequirement": "Free ZeroGPU Space, HF_TOKEN, or HUNYUAN_API_URL",
-      "updatedAt": "2026-12-16T12:53:52.344Z",
-      "lastCheckedAt": "2026-12-16T12:53:51.702Z",
+      "updatedAt": "2026-12-17T13:50:42.351Z",
+      "lastCheckedAt": "2026-12-17T13:50:31.991Z",
       "retryAfterSeconds": null,
       "cooldownUntil": null
     },
@@ -266,7 +796,7 @@
       "enabled": false,
       "status": "billing_required",
       "configRequirement": "Disabled (Requires Paid Billing)",
-      "updatedAt": "2026-12-16T12:53:52.344Z",
+      "updatedAt": "2026-12-17T13:50:42.351Z",
       "verified": true,
       "retryAfterSeconds": null,
       "cooldownUntil": null
@@ -284,11 +814,11 @@
       "status": "free_quota_available",
       "verified": true,
       "quotaLimitDaily": 100,
-      "quotaUsedToday": 0,
-      "lastError": null,
+      "quotaUsedToday": 1,
+      "lastError": "Free ZeroGPU quota for multimodalart/Hunyuan-Video-1-5 is temporarily exhausted (120s cooldown).",
       "configHint": "Primary open-source ZeroGPU Spaces (no credit card). Adding a valid free HF_TOKEN increases personal GPU quota.",
-      "updatedAt": "2026-12-16T12:53:52.344Z",
-      "lastCheckedAt": "2026-12-16T12:53:51.702Z",
+      "updatedAt": "2026-12-17T13:50:42.351Z",
+      "lastCheckedAt": "2026-12-17T13:50:31.991Z",
       "retryAfterSeconds": null,
       "cooldownUntil": null
     },
@@ -304,10 +834,10 @@
       "verified": true,
       "quotaLimitDaily": 100,
       "quotaUsedToday": 0,
-      "lastError": null,
+      "lastError": "Free ZeroGPU quota for multimodalart/Hunyuan-Video-1-5 is temporarily exhausted (120s cooldown).",
       "configHint": "Independent secondary community ZeroGPU Spaces used automatically if Primary ZeroGPU quota is busy or exhausted.",
-      "updatedAt": "2026-12-16T12:53:52.344Z",
-      "lastCheckedAt": "2026-12-16T12:53:51.706Z",
+      "updatedAt": "2026-12-17T13:50:42.351Z",
+      "lastCheckedAt": "2026-12-17T13:50:32.007Z",
       "retryAfterSeconds": null,
       "cooldownUntil": null
     },
@@ -323,10 +853,10 @@
       "verified": true,
       "quotaLimitDaily": 50,
       "quotaUsedToday": 0,
-      "lastError": null,
+      "lastError": "Hugging Face Inference failed (400): {\"error\":\"Model not supported by provider hf-inference\"}",
       "configHint": "Add a free HF_TOKEN (no billing/card) in Settings > Secrets; validated against Hugging Face API.",
-      "updatedAt": "2026-12-16T12:53:52.344Z",
-      "lastCheckedAt": "2026-12-16T12:53:51.706Z",
+      "updatedAt": "2026-12-17T13:50:42.351Z",
+      "lastCheckedAt": "2026-12-17T13:50:31.991Z",
       "retryAfterSeconds": null,
       "cooldownUntil": null
     },
@@ -341,11 +871,11 @@
       "status": "operational",
       "quotaLimitDaily": 200,
       "quotaUsedToday": 0,
-      "lastError": null,
+      "lastError": "Self-hosted GPU server error (404): ",
       "configHint": "Set WAN_API_URL, LTX_API_URL, HUNYUAN_API_URL, or COGVIDEO_API_URL to your free GPU tunnel.",
-      "updatedAt": "2026-12-16T12:53:52.344Z",
+      "updatedAt": "2026-12-17T13:50:42.351Z",
       "verified": true,
-      "lastCheckedAt": "2026-12-16T12:53:51.709Z",
+      "lastCheckedAt": "2026-12-17T13:50:32.011Z",
       "retryAfterSeconds": null,
       "cooldownUntil": null
     },
@@ -362,7 +892,7 @@
       "quotaUsedToday": 0,
       "lastError": null,
       "configHint": "Permanently disabled under the 100% Free-Only Policy (no billing or paid keys).",
-      "updatedAt": "2026-12-16T12:53:52.344Z",
+      "updatedAt": "2026-12-17T13:50:42.351Z",
       "verified": true,
       "retryAfterSeconds": null,
       "cooldownUntil": null
@@ -489,8 +1019,588 @@
     "developerBrandingStyle": "gradient",
     "updatedAt": "2026-12-14T13:05:41.837Z"
   },
-  "generation_logs": [],
-  "notifications": {},
+  "generation_logs": [
+    {
+      "id": "log_0ca16c30-8c8",
+      "generationId": "gen_c86880ddeabc4969",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "level": "info",
+      "message": "Queued text-to-video (720p, 16:9, 45s) — Owner Unlimited Access (0 credits).",
+      "createdAt": "2026-12-17T13:12:11.993Z"
+    },
+    {
+      "id": "log_590329e5-0db",
+      "generationId": "gen_c86880ddeabc4969",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "level": "warn",
+      "message": "Scene 2 continuation paused (Free ZeroGPU quota for Lightricks/ltx-video-distilled is temporarily exhausted (120s cooldown).); stitching 1 generated AI scene(s) cleanly via FFmpeg.",
+      "createdAt": "2026-12-17T13:12:26.011Z"
+    },
+    {
+      "id": "log_91a95cfe-3df",
+      "generationId": "gen_c86880ddeabc4969",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "level": "info",
+      "message": "Generation completed (720p, 45s).",
+      "createdAt": "2026-12-17T13:12:27.021Z"
+    },
+    {
+      "id": "log_af306242-1da",
+      "generationId": "gen_329c0b94788e4206",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "level": "info",
+      "message": "Queued text-to-video (720p, 16:9, 1250s) — Owner Unlimited Access (0 credits).",
+      "createdAt": "2026-12-17T13:25:55.117Z"
+    },
+    {
+      "id": "log_7e301927-f5c",
+      "generationId": "gen_329c0b94788e4206",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "level": "warn",
+      "message": "Switching LTX-Video 0.9.5 to backup free provider huggingface-spaces-mirror (preserving prompt, 1250s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:25:56.907Z"
+    },
+    {
+      "id": "log_b675c152-201",
+      "generationId": "gen_329c0b94788e4206",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "wan-2.1",
+      "level": "warn",
+      "message": "Switching to free open-source model Wan 2.1 (14B Cinema) via self-hosted (preserving prompt, 1250s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:25:59.792Z"
+    },
+    {
+      "id": "log_580eac91-68b",
+      "generationId": "gen_329c0b94788e4206",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "wan-2.1",
+      "level": "warn",
+      "message": "Switching to free open-source model Wan 2.1 (14B Cinema) via huggingface-spaces (preserving prompt, 1250s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:26:00.222Z"
+    },
+    {
+      "id": "log_0f03e7ec-64d",
+      "generationId": "gen_329c0b94788e4206",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "wan-2.1",
+      "level": "warn",
+      "message": "Switching to free open-source model Wan 2.1 (14B Cinema) via huggingface (preserving prompt, 1250s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:26:09.083Z"
+    },
+    {
+      "id": "log_30caa18b-fa2",
+      "generationId": "gen_329c0b94788e4206",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "cogvideox-5b",
+      "level": "warn",
+      "message": "Switching to free open-source model CogVideoX-5B via huggingface-spaces (preserving prompt, 1250s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:26:09.427Z"
+    },
+    {
+      "id": "log_b40ce6ed-85e",
+      "generationId": "gen_329c0b94788e4206",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "cogvideox-5b",
+      "level": "warn",
+      "message": "Switching to free open-source model CogVideoX-5B via huggingface-spaces-mirror (preserving prompt, 1250s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:26:10.955Z"
+    },
+    {
+      "id": "log_5d4109ae-72c",
+      "generationId": "gen_329c0b94788e4206",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "cogvideox-5b",
+      "level": "warn",
+      "message": "Switching to free open-source model CogVideoX-5B via huggingface (preserving prompt, 1250s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:26:11.860Z"
+    },
+    {
+      "id": "log_56a9e84d-0da",
+      "generationId": "gen_329c0b94788e4206",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "hunyuan-video",
+      "level": "warn",
+      "message": "Switching to free open-source model HunyuanVideo via huggingface-spaces (preserving prompt, 1250s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:26:12.034Z"
+    },
+    {
+      "id": "log_b100646a-6df",
+      "generationId": "gen_329c0b94788e4206",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "hunyuan-video",
+      "level": "warn",
+      "message": "Switching to free open-source model HunyuanVideo via huggingface-spaces-mirror (preserving prompt, 1250s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:26:13.438Z"
+    },
+    {
+      "id": "log_ee97b36c-4db",
+      "generationId": "gen_329c0b94788e4206",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "hunyuan-video",
+      "level": "warn",
+      "message": "Switching to free open-source model HunyuanVideo via huggingface (preserving prompt, 1250s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:26:14.145Z"
+    },
+    {
+      "id": "log_aa2267a9-64e",
+      "generationId": "gen_329c0b94788e4206",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "level": "error",
+      "message": "Generation failed: All free GPU providers are currently busy. Please try again later. (Retry in ~2m).",
+      "createdAt": "2026-12-17T13:26:14.319Z"
+    },
+    {
+      "id": "log_a3787061-d1e",
+      "generationId": "gen_e3c6452525364985",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "level": "info",
+      "message": "Queued text-to-video (720p, 16:9, 1250s) — Owner Unlimited Access (0 credits).",
+      "createdAt": "2026-12-17T13:27:46.911Z"
+    },
+    {
+      "id": "log_bd09057f-6e8",
+      "generationId": "gen_e3c6452525364985",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "wan-2.1",
+      "level": "warn",
+      "message": "Switching to free open-source model Wan 2.1 (14B Cinema) via self-hosted (preserving prompt, 1250s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:27:46.912Z"
+    },
+    {
+      "id": "log_15a47821-774",
+      "generationId": "gen_e3c6452525364985",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "wan-2.1",
+      "level": "warn",
+      "message": "Switching to free open-source model Wan 2.1 (14B Cinema) via huggingface-spaces (preserving prompt, 1250s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:27:47.245Z"
+    },
+    {
+      "id": "log_d5fec8f8-e16",
+      "generationId": "gen_974e7f6b37354910",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "level": "info",
+      "message": "Queued text-to-video (720p, 9:16, 1250s) — Owner Unlimited Access (0 credits).",
+      "createdAt": "2026-12-17T13:27:55.173Z"
+    },
+    {
+      "id": "log_acb06b73-745",
+      "generationId": "gen_e3c6452525364985",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "wan-2.1",
+      "level": "warn",
+      "message": "Switching to free open-source model Wan 2.1 (14B Cinema) via huggingface (preserving prompt, 1250s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:27:55.360Z"
+    },
+    {
+      "id": "log_8898c26a-554",
+      "generationId": "gen_e3c6452525364985",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "cogvideox-5b",
+      "level": "warn",
+      "message": "Switching to free open-source model CogVideoX-5B via huggingface (preserving prompt, 1250s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:27:55.550Z"
+    },
+    {
+      "id": "log_9bab8a1b-2c6",
+      "generationId": "gen_e3c6452525364985",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "hunyuan-video",
+      "level": "warn",
+      "message": "Switching to free open-source model HunyuanVideo via huggingface (preserving prompt, 1250s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:27:55.730Z"
+    },
+    {
+      "id": "log_067631c7-91f",
+      "generationId": "gen_e3c6452525364985",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "level": "error",
+      "message": "Generation failed: All free GPU providers are currently busy. Please try again later. (Retry in ~10s).",
+      "createdAt": "2026-12-17T13:27:55.904Z"
+    },
+    {
+      "id": "log_95f86971-0cc",
+      "generationId": "gen_974e7f6b37354910",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "wan-2.1",
+      "level": "warn",
+      "message": "Switching to free open-source model Wan 2.1 (14B Cinema) via self-hosted (preserving prompt, 1250s, 9:16, 720p).",
+      "createdAt": "2026-12-17T13:27:56.502Z"
+    },
+    {
+      "id": "log_0aec5f3f-350",
+      "generationId": "gen_974e7f6b37354910",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "wan-2.1",
+      "level": "warn",
+      "message": "Switching to free open-source model Wan 2.1 (14B Cinema) via huggingface-spaces (preserving prompt, 1250s, 9:16, 720p).",
+      "createdAt": "2026-12-17T13:27:56.772Z"
+    },
+    {
+      "id": "log_6e30a7a0-c01",
+      "generationId": "gen_974e7f6b37354910",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "wan-2.1",
+      "level": "warn",
+      "message": "Switching to free open-source model Wan 2.1 (14B Cinema) via huggingface (preserving prompt, 1250s, 9:16, 720p).",
+      "createdAt": "2026-12-17T13:27:59.616Z"
+    },
+    {
+      "id": "log_e0fe7950-52c",
+      "generationId": "gen_974e7f6b37354910",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "hunyuan-video",
+      "level": "warn",
+      "message": "Switching to free open-source model HunyuanVideo via huggingface (preserving prompt, 1250s, 9:16, 720p).",
+      "createdAt": "2026-12-17T13:27:59.788Z"
+    },
+    {
+      "id": "log_40e07a57-c97",
+      "generationId": "gen_974e7f6b37354910",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "level": "error",
+      "message": "Generation failed: All free GPU providers are currently busy. Please try again later. (Retry in ~1s).",
+      "createdAt": "2026-12-17T13:28:00.062Z"
+    },
+    {
+      "id": "log_845e2712-b95",
+      "generationId": "gen_36c30363ad134d47",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "level": "info",
+      "message": "Queued text-to-video (720p, 16:9, 5s) — Owner Unlimited Access (0 credits).",
+      "createdAt": "2026-12-17T13:28:41.143Z"
+    },
+    {
+      "id": "log_11f64eb0-d5c",
+      "generationId": "gen_36c30363ad134d47",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "level": "warn",
+      "message": "Switching LTX-Video 0.9.5 to backup free provider huggingface-spaces-mirror (preserving prompt, 5s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:28:42.689Z"
+    },
+    {
+      "id": "log_f4273488-a99",
+      "generationId": "gen_36c30363ad134d47",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "wan-2.1",
+      "level": "warn",
+      "message": "Switching to free open-source model Wan 2.1 (14B Cinema) via self-hosted (preserving prompt, 5s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:28:45.634Z"
+    },
+    {
+      "id": "log_56414a3f-087",
+      "generationId": "gen_36c30363ad134d47",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "wan-2.1",
+      "level": "warn",
+      "message": "Switching to free open-source model Wan 2.1 (14B Cinema) via huggingface-spaces (preserving prompt, 5s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:28:45.857Z"
+    },
+    {
+      "id": "log_61f51786-259",
+      "generationId": "gen_36c30363ad134d47",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "wan-2.1",
+      "level": "warn",
+      "message": "Switching to free open-source model Wan 2.1 (14B Cinema) via huggingface (preserving prompt, 5s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:28:53.263Z"
+    },
+    {
+      "id": "log_2c9248f8-e01",
+      "generationId": "gen_36c30363ad134d47",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "cogvideox-5b",
+      "level": "warn",
+      "message": "Switching to free open-source model CogVideoX-5B via huggingface-spaces (preserving prompt, 5s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:28:53.449Z"
+    },
+    {
+      "id": "log_ca1b0259-65b",
+      "generationId": "gen_36c30363ad134d47",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "cogvideox-5b",
+      "level": "warn",
+      "message": "Switching to free open-source model CogVideoX-5B via huggingface-spaces-mirror (preserving prompt, 5s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:28:54.987Z"
+    },
+    {
+      "id": "log_9e79e051-bb9",
+      "generationId": "gen_36c30363ad134d47",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "cogvideox-5b",
+      "level": "warn",
+      "message": "Switching to free open-source model CogVideoX-5B via huggingface (preserving prompt, 5s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:28:55.902Z"
+    },
+    {
+      "id": "log_31adb1f2-252",
+      "generationId": "gen_36c30363ad134d47",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "hunyuan-video",
+      "level": "warn",
+      "message": "Switching to free open-source model HunyuanVideo via huggingface-spaces (preserving prompt, 5s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:28:56.076Z"
+    },
+    {
+      "id": "log_0b203594-85f",
+      "generationId": "gen_36c30363ad134d47",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "hunyuan-video",
+      "level": "warn",
+      "message": "Switching to free open-source model HunyuanVideo via huggingface-spaces-mirror (preserving prompt, 5s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:28:57.481Z"
+    },
+    {
+      "id": "log_315efb32-66a",
+      "generationId": "gen_36c30363ad134d47",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "hunyuan-video",
+      "level": "warn",
+      "message": "Switching to free open-source model HunyuanVideo via huggingface (preserving prompt, 5s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:28:58.207Z"
+    },
+    {
+      "id": "log_e0b537dd-e15",
+      "generationId": "gen_36c30363ad134d47",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "level": "error",
+      "message": "Generation failed: All free GPU providers are currently busy. Please try again later. (Retry in ~2m).",
+      "createdAt": "2026-12-17T13:28:58.387Z"
+    },
+    {
+      "id": "log_00377e93-49e",
+      "generationId": "gen_0f25491ee95f4846",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "level": "info",
+      "message": "Queued text-to-video (720p, 16:9, 60s) — Owner Unlimited Access (0 credits).",
+      "createdAt": "2026-12-17T13:31:38.174Z"
+    },
+    {
+      "id": "log_cbf6651f-cbf",
+      "generationId": "gen_0f25491ee95f4846",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "level": "warn",
+      "message": "Switching LTX-Video 0.9.5 to backup free provider huggingface-spaces-mirror (preserving prompt, 60s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:31:39.899Z"
+    },
+    {
+      "id": "log_ee6994de-38d",
+      "generationId": "gen_0f25491ee95f4846",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "wan-2.1",
+      "level": "warn",
+      "message": "Switching to free open-source model Wan 2.1 (14B Cinema) via self-hosted (preserving prompt, 60s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:31:42.857Z"
+    },
+    {
+      "id": "log_fdd600ac-e60",
+      "generationId": "gen_0f25491ee95f4846",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "wan-2.1",
+      "level": "warn",
+      "message": "Switching to free open-source model Wan 2.1 (14B Cinema) via huggingface-spaces (preserving prompt, 60s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:31:43.107Z"
+    },
+    {
+      "id": "log_28a8e30b-dc9",
+      "generationId": "gen_0f25491ee95f4846",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "wan-2.1",
+      "level": "warn",
+      "message": "Switching to free open-source model Wan 2.1 (14B Cinema) via huggingface (preserving prompt, 60s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:31:46.729Z"
+    },
+    {
+      "id": "log_e801dbce-8c1",
+      "generationId": "gen_0f25491ee95f4846",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "cogvideox-5b",
+      "level": "warn",
+      "message": "Switching to free open-source model CogVideoX-5B via huggingface-spaces (preserving prompt, 60s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:31:46.977Z"
+    },
+    {
+      "id": "log_7669ca95-e3c",
+      "generationId": "gen_0f25491ee95f4846",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "cogvideox-5b",
+      "level": "warn",
+      "message": "Switching to free open-source model CogVideoX-5B via huggingface-spaces-mirror (preserving prompt, 60s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:31:48.540Z"
+    },
+    {
+      "id": "log_388ece03-24b",
+      "generationId": "gen_0f25491ee95f4846",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "cogvideox-5b",
+      "level": "warn",
+      "message": "Switching to free open-source model CogVideoX-5B via huggingface (preserving prompt, 60s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:31:49.422Z"
+    },
+    {
+      "id": "log_7ac619da-fce",
+      "generationId": "gen_0f25491ee95f4846",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "hunyuan-video",
+      "level": "warn",
+      "message": "Switching to free open-source model HunyuanVideo via huggingface-spaces (preserving prompt, 60s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:31:49.592Z"
+    },
+    {
+      "id": "log_9b9228a0-c2e",
+      "generationId": "gen_0f25491ee95f4846",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "hunyuan-video",
+      "level": "warn",
+      "message": "Switching to free open-source model HunyuanVideo via huggingface-spaces-mirror (preserving prompt, 60s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:31:50.967Z"
+    },
+    {
+      "id": "log_be5a8fd0-34f",
+      "generationId": "gen_0f25491ee95f4846",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "hunyuan-video",
+      "level": "warn",
+      "message": "Switching to free open-source model HunyuanVideo via huggingface (preserving prompt, 60s, 16:9, 720p).",
+      "createdAt": "2026-12-17T13:31:51.695Z"
+    },
+    {
+      "id": "log_ca7cffb6-94c",
+      "generationId": "gen_0f25491ee95f4846",
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "modelId": "ltx-video",
+      "level": "error",
+      "message": "Generation failed: All free GPU providers are currently busy. Please try again later. (Retry in ~2m).",
+      "createdAt": "2026-12-17T13:31:51.873Z"
+    }
+  ],
+  "notifications": {
+    "P8CSWIwxUfSdgEp3XM28SStBvBh1": [
+      {
+        "id": "notif_5178bd7c-b37",
+        "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+        "type": "failed",
+        "title": "Generation Failed",
+        "message": "All free GPU providers are currently busy. Please try again later. (Retry in ~2m)",
+        "read": false,
+        "createdAt": "2026-12-17T13:31:51.873Z"
+      },
+      {
+        "id": "notif_47eff1f8-fcd",
+        "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+        "type": "started",
+        "title": "Video Generation Queued",
+        "message": "Your LTX-Video 0.9.5 job (720p) has entered the free generation queue.",
+        "read": true,
+        "createdAt": "2026-12-17T13:31:38.174Z"
+      },
+      {
+        "id": "notif_85f55dd5-1f9",
+        "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+        "type": "failed",
+        "title": "Generation Failed",
+        "message": "All free GPU providers are currently busy. Please try again later. (Retry in ~2m)",
+        "read": true,
+        "createdAt": "2026-12-17T13:28:58.387Z"
+      },
+      {
+        "id": "notif_80a9342c-c7b",
+        "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+        "type": "started",
+        "title": "Video Generation Queued",
+        "message": "Your LTX-Video 0.9.5 job (720p) has entered the free generation queue.",
+        "read": true,
+        "createdAt": "2026-12-17T13:28:41.143Z"
+      },
+      {
+        "id": "notif_28dc680e-398",
+        "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+        "type": "failed",
+        "title": "Generation Failed",
+        "message": "All free GPU providers are currently busy. Please try again later. (Retry in ~1s)",
+        "read": true,
+        "createdAt": "2026-12-17T13:28:00.062Z"
+      },
+      {
+        "id": "notif_26fc4394-303",
+        "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+        "type": "failed",
+        "title": "Generation Failed",
+        "message": "All free GPU providers are currently busy. Please try again later. (Retry in ~10s)",
+        "read": true,
+        "createdAt": "2026-12-17T13:27:55.904Z"
+      },
+      {
+        "id": "notif_1ef5c445-b36",
+        "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+        "type": "started",
+        "title": "Video Generation Queued",
+        "message": "Your LTX-Video 0.9.5 job (720p) has entered the free generation queue.",
+        "read": true,
+        "createdAt": "2026-12-17T13:27:55.173Z"
+      },
+      {
+        "id": "notif_30c28ecf-138",
+        "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+        "type": "started",
+        "title": "Video Generation Queued",
+        "message": "Your LTX-Video 0.9.5 job (720p) has entered the free generation queue.",
+        "read": true,
+        "createdAt": "2026-12-17T13:27:46.911Z"
+      },
+      {
+        "id": "notif_957e472d-d36",
+        "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+        "type": "failed",
+        "title": "Generation Failed",
+        "message": "All free GPU providers are currently busy. Please try again later. (Retry in ~2m)",
+        "read": true,
+        "createdAt": "2026-12-17T13:26:14.319Z"
+      },
+      {
+        "id": "notif_a2934de8-c33",
+        "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+        "type": "started",
+        "title": "Video Generation Queued",
+        "message": "Your LTX-Video 0.9.5 job (720p) has entered the free generation queue.",
+        "read": true,
+        "createdAt": "2026-12-17T13:25:55.117Z"
+      },
+      {
+        "id": "notif_07f41db5-a42",
+        "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+        "type": "completed",
+        "title": "Video Generation Completed",
+        "message": "Your LTX-Video 0.9.5 video is ready to preview and download.",
+        "read": true,
+        "createdAt": "2026-12-17T13:12:27.021Z"
+      },
+      {
+        "id": "notif_372d9fde-eb5",
+        "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+        "type": "started",
+        "title": "Video Generation Queued",
+        "message": "Your LTX-Video 0.9.5 job (720p) has entered the free generation queue.",
+        "read": true,
+        "createdAt": "2026-12-17T13:12:11.993Z"
+      }
+    ]
+  },
   "contact_messages": [
     {
       "id": "msg_76c63205-77a",
@@ -509,11 +1619,16 @@
       "createdAt": "2026-12-14T12:20:26.650Z"
     }
   ],
-  "recent_fingerprints": {},
+  "recent_fingerprints": {
+    "fp_f2a35d7f": 1797513131993,
+    "fp_5c0aa554": 1797514066910,
+    "fp_b7073de": 1797514075173,
+    "fp_40b249fa": 1797514121142,
+    "fp_efa63d03": 1797514298174
+  },
   "rate_limits": {
     "P8CSWIwxUfSdgEp3XM28SStBvBh1": [
-      1797253424422,
-      1797253430980
+      1797514298174
     ]
   }
 }

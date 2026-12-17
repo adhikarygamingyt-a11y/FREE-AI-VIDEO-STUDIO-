@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Bell, LogOut, Menu, Shield, User, X } from 'lucide-react';
+import { Bell, ChevronDown, LogOut, Menu, Shield, User, X } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import type { AppRoute } from '../types/studio';
 import { OWNER_STATUS_BADGE } from '../utils/studioLogic';
@@ -25,14 +25,25 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
 
   const unreadCount = notifications.filter((n) => !n.read).length;
 
-  const navItems: { route: AppRoute; label: string }[] = [
-    { route: 'studio', label: 'Generator' },
+  // Top bar strictly 3 zones with concise 1-2 word links
+  const primaryNav: { route: AppRoute; label: string }[] = [
+    { route: 'studio', label: 'Video Studio' },
+    { route: 'image-studio', label: 'Images' },
+    { route: 'audio-studio', label: 'Audio' },
+    { route: 'education-studio', label: 'Biology' },
+    { route: 'creations', label: 'Creations' },
+  ];
+
+  const studioToolsMenu: { route: AppRoute; label: string }[] = [
     { route: 'image-to-video', label: 'Image-to-Video' },
+    { route: 'video-to-video', label: 'Video-to-Video' },
+    { route: 'character-studio', label: 'Character Studio' },
+    { route: 'video-editor', label: 'Video Editor' },
     { route: 'models', label: 'AI Models' },
-    { route: 'creations', label: 'My Creations' },
     { route: 'free-plan', label: 'Free Plan' },
   ];
 
@@ -40,12 +51,13 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
     setMobileOpen(false);
     setAccountOpen(false);
     setNotifOpen(false);
+    setMoreOpen(false);
     onNavigate(route);
   };
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#090A0D]/90 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3 sm:gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4 lg:gap-8">
         {/* Zone 1: Single-line brand wordmark */}
         <a
           href="#home"
@@ -58,12 +70,12 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
           FREE AI VIDEO STUDIO
         </a>
 
-        {/* Zone 2: Concise single-line nav links */}
+        {/* Zone 2: Concise single-line nav links + Tools dropdown */}
         <nav
           aria-label="Primary navigation"
           className="hidden lg:flex items-center gap-6 text-sm font-medium text-zinc-400"
         >
-          {navItems.map((item) => (
+          {primaryNav.map((item) => (
             <button
               key={item.route}
               type="button"
@@ -77,20 +89,57 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
               {item.label}
             </button>
           ))}
-          {isAdmin && (
+
+          <div className="relative">
             <button
               type="button"
-              onClick={() => handleGo('admin')}
-              className={`whitespace-nowrap shrink-0 transition-colors py-1 border-b-2 inline-flex items-center gap-1.5 ${
-                activeRoute === 'admin'
-                  ? 'text-amber-400 border-amber-500'
-                  : 'text-amber-400/80 border-transparent hover:text-amber-300'
+              onClick={() => {
+                setMoreOpen((o) => !o);
+                setAccountOpen(false);
+                setNotifOpen(false);
+              }}
+              className={`whitespace-nowrap shrink-0 transition-colors py-1 border-b-2 inline-flex items-center gap-1 ${
+                studioToolsMenu.some((t) => t.route === activeRoute)
+                  ? 'text-white border-amber-500'
+                  : 'border-transparent hover:text-white'
               }`}
             >
-              <Shield className="w-3.5 h-3.5" />
-              <span>Admin</span>
+              <span>Tools</span>
+              <ChevronDown className="w-3.5 h-3.5" />
             </button>
-          )}
+
+            {moreOpen && (
+              <div className="absolute left-0 top-full mt-2 w-52 rounded-xl bg-[#12141A] border border-white/10 shadow-2xl p-1.5 z-50">
+                {studioToolsMenu.map((t) => (
+                  <button
+                    key={t.route}
+                    type="button"
+                    onClick={() => handleGo(t.route)}
+                    className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors ${
+                      activeRoute === t.route
+                        ? 'bg-amber-500 text-zinc-950 font-semibold'
+                        : 'text-zinc-200 hover:bg-white/5'
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+                {isAdmin && (
+                  <>
+                    <div className="my-1 border-t border-white/10" />
+                    <button
+                      type="button"
+                      onClick={() => handleGo('admin')}
+                      className="w-full text-left px-3 py-2 rounded-lg text-xs text-amber-300 hover:bg-white/5 inline-flex items-center gap-1.5"
+                    >
+                      <Shield className="w-3.5 h-3.5" />
+                      <span>Admin Console</span>
+                    </button>
+                  </>
+                )}
+              </div>
+            )}
+          </div>
         </nav>
 
         {/* Zone 3: Primary action / authenticated account menu */}
@@ -105,13 +154,14 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
                     onClick={() => {
                       setNotifOpen((o) => !o);
                       setAccountOpen(false);
+                      setMoreOpen(false);
                       if (unreadCount > 0) void markNotificationsRead();
                     }}
                     className="p-2 rounded-lg border border-white/10 bg-[#12141A] text-zinc-300 hover:text-white transition-colors relative"
                   >
                     <Bell className="w-4 h-4" />
                     {unreadCount > 0 && (
-                      <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-amber-500 text-[10px] font-bold text-zinc-950 flex items-center justify-center tabular-nums">
+                      <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded bg-amber-500 text-[10px] font-bold text-zinc-950 flex items-center justify-center tabular-nums">
                         {unreadCount}
                       </span>
                     )}
@@ -143,6 +193,7 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
                 onClick={() => {
                   setAccountOpen((o) => !o);
                   setNotifOpen(false);
+                  setMoreOpen(false);
                 }}
                 className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#12141A] border border-white/10 hover:border-white/25 text-xs sm:text-sm text-white transition-colors whitespace-nowrap shrink-0"
               >
@@ -179,7 +230,7 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
                     className="w-full text-left px-3 py-2 rounded-lg text-xs text-zinc-200 hover:bg-white/5 flex items-center gap-2"
                   >
                     <User className="w-3.5 h-3.5 text-zinc-400" />
-                    <span>Profile & Settings</span>
+                    <span>Profile &amp; Settings</span>
                   </button>
                   <button
                     type="button"
@@ -243,41 +294,27 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
 
       {/* Mobile navigation drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-white/10 bg-[#0D0F14] px-4 py-4 space-y-2">
+        <div className="lg:hidden border-t border-white/10 bg-[#0D0F14] px-4 py-4 space-y-2 max-h-[80vh] overflow-y-auto">
           <div className="grid grid-cols-2 gap-2">
-            {navItems.map((item) => (
+            {[...primaryNav, ...studioToolsMenu].map((item) => (
               <button
                 key={item.route}
                 type="button"
                 onClick={() => handleGo(item.route)}
-                className={`px-3 py-2.5 rounded-lg text-left text-sm font-medium transition-colors ${
+                className={`px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-colors whitespace-nowrap truncate ${
                   activeRoute === item.route
-                    ? 'bg-amber-500 text-zinc-950'
+                    ? 'bg-amber-500 text-zinc-950 font-semibold'
                     : 'bg-[#151821] text-zinc-200 hover:bg-white/10'
                 }`}
               >
                 {item.label}
               </button>
             ))}
-            <button
-              type="button"
-              onClick={() => handleGo('about')}
-              className="px-3 py-2.5 rounded-lg text-left text-sm font-medium bg-[#151821] text-zinc-200 hover:bg-white/10"
-            >
-              About Us
-            </button>
-            <button
-              type="button"
-              onClick={() => handleGo('contact')}
-              className="px-3 py-2.5 rounded-lg text-left text-sm font-medium bg-[#151821] text-zinc-200 hover:bg-white/10"
-            >
-              Contact Us
-            </button>
             {isAdmin && (
               <button
                 type="button"
                 onClick={() => handleGo('admin')}
-                className="px-3 py-2.5 rounded-lg text-left text-sm font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30 col-span-2"
+                className="px-3 py-2.5 rounded-lg text-left text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30 col-span-2"
               >
                 Admin Dashboard
               </button>
