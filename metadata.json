@@ -1,0 +1,6 @@
+{
+  "name": "FREE AI VIDEO STUDIO",
+  "description": "Free AI Video Generation Studio powered by open-source video models and compatible free inference APIs. WEBSITE MADE BY ABIR ADHIKARY.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

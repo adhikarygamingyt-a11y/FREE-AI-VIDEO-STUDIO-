@@ -1,0 +1,385 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.size() >= 3 && email.size() <= 254 && email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'adhikarygamingyt@gmail.com' ||
+        exists(/databases/$(database)/documents/admin_users/$(request.auth.uid))
+      );
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Validation Blueprints
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'accountStatus', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'photoURL', 'role', 'isOwner', 'accountStatus', 'notificationsEnabled', 'preferredStyle', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && isValidEmail(data.email)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 512))
+        && data.role in ['user', 'admin']
+        && (!('isOwner' in data) || data.isOwner is bool)
+        && data.accountStatus in ['active', 'suspended', 'banned']
+        && (!('notificationsEnabled' in data) || data.notificationsEnabled is bool)
+        && (!('preferredStyle' in data) || (data.preferredStyle is string && data.preferredStyle.size() <= 64))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserCredits(data) {
+      return data.keys().hasAll(['userId', 'balance', 'dailyRemaining', 'lastDailyResetDate', 'totalEarned', 'totalSpent', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'balance', 'reservedCredits', 'dailyRemaining', 'lastDailyResetDate', 'totalEarned', 'totalSpent', 'updatedAt'])
+        && isValidId(data.userId)
+        && data.balance is number && data.balance >= 0 && data.balance <= 1000000
+        && (!('reservedCredits' in data) || (data.reservedCredits is number && data.reservedCredits >= 0 && data.reservedCredits <= 1000000))
+        && data.dailyRemaining is number && data.dailyRemaining >= 0 && data.dailyRemaining <= 100000
+        && data.lastDailyResetDate is string && data.lastDailyResetDate.size() >= 8 && data.lastDailyResetDate.size() <= 20
+        && data.totalEarned is number && data.totalEarned >= 0
+        && data.totalSpent is number && data.totalSpent >= 0
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidVideoGeneration(data) {
+      return data.keys().hasAll(['id', 'userId', 'mode', 'prompt', 'style', 'modelId', 'providerId', 'resolution', 'aspectRatio', 'durationSeconds', 'status', 'creditCost', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'userId', 'mode', 'prompt', 'style', 'modelId', 'providerId', 'resolution', 'aspectRatio', 'durationSeconds', 'status', 'creditCost', 'creditsReserved', 'creditsSettled', 'creditsRefunded', 'originalModelId', 'fallbackUsed', 'fallbackReason', 'autoFallback', 'videoUrl', 'errorMessage', 'totalScenes', 'completedScenes', 'downloadCount', 'lastDownloadedAt', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.userId)
+        && data.mode in ['text-to-video', 'image-to-video']
+        && data.prompt is string && data.prompt.size() >= 3 && data.prompt.size() <= 2000
+        && data.style is string && data.style.size() >= 1 && data.style.size() <= 64
+        && isValidId(data.modelId)
+        && isValidId(data.providerId)
+        && data.resolution in ['720p', '1080p']
+        && data.aspectRatio in ['16:9', '9:16', '1:1', '4:5']
+        && data.durationSeconds is number && data.durationSeconds >= 1 && data.durationSeconds <= 1250
+        && data.status in ['queued', 'processing', 'completed', 'failed']
+        && data.creditCost is number && data.creditCost >= 0 && data.creditCost <= 50000
+        && (!('creditsReserved' in data) || data.creditsReserved is bool)
+        && (!('creditsSettled' in data) || data.creditsSettled is bool)
+        && (!('creditsRefunded' in data) || data.creditsRefunded is bool)
+        && (!('originalModelId' in data) || isValidId(data.originalModelId))
+        && (!('fallbackUsed' in data) || data.fallbackUsed is bool)
+        && (!('fallbackReason' in data) || (data.fallbackReason is string && data.fallbackReason.size() <= 500))
+        && (!('autoFallback' in data) || data.autoFallback is bool)
+        && (!('videoUrl' in data) || (data.videoUrl is string && data.videoUrl.size() <= 512))
+        && (!('errorMessage' in data) || (data.errorMessage is string && data.errorMessage.size() <= 1000))
+        && (!('totalScenes' in data) || (data.totalScenes is number && data.totalScenes >= 1 && data.totalScenes <= 20))
+        && (!('completedScenes' in data) || (data.completedScenes is number && data.completedScenes >= 0 && data.completedScenes <= 20))
+        && (!('downloadCount' in data) || (data.downloadCount is number && data.downloadCount >= 0 && data.downloadCount <= 1000000))
+        && (!('lastDownloadedAt' in data) || (data.lastDownloadedAt is string && data.lastDownloadedAt.size() <= 64))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGenerationQueueItem(data) {
+      return data.keys().hasAll(['id', 'generationId', 'userId', 'modelId', 'status', 'attempts', 'maxAttempts', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'generationId', 'userId', 'modelId', 'status', 'attempts', 'maxAttempts', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.generationId)
+        && isValidId(data.userId)
+        && isValidId(data.modelId)
+        && data.status in ['queued', 'processing', 'completed', 'failed', 'cancelled']
+        && data.attempts is number && data.attempts >= 0 && data.attempts <= 10
+        && data.maxAttempts is number && data.maxAttempts >= 1 && data.maxAttempts <= 10
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAiModel(data) {
+      return data.keys().hasAll(['id', 'name', 'providerId', 'supportsTextToVideo', 'supportsImageToVideo', 'maxResolution', 'maxDurationSeconds', 'status', 'enabled', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'name', 'providerId', 'supportsTextToVideo', 'supportsImageToVideo', 'maxResolution', 'maxDurationSeconds', 'nativeClipSeconds', 'status', 'verified', 'lastCheckedAt', 'retryAfterSeconds', 'cooldownUntil', 'quotaInfo', 'enabled', 'updatedAt'])
+        && isValidId(data.id)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && isValidId(data.providerId)
+        && data.supportsTextToVideo is bool
+        && data.supportsImageToVideo is bool
+        && data.maxResolution in ['720p', '1080p']
+        && data.maxDurationSeconds is number && data.maxDurationSeconds >= 1 && data.maxDurationSeconds <= 1250
+        && (!('nativeClipSeconds' in data) || (data.nativeClipSeconds is number && data.nativeClipSeconds >= 1 && data.nativeClipSeconds <= 60))
+        && data.status in ['available', 'free_quota_available', 'busy', 'quota_exhausted', 'api_key_required', 'billing_required', 'offline', 'provider_offline', 'configuration_required', 'disabled', 'unavailable']
+        && (!('verified' in data) || data.verified is bool)
+        && (!('lastCheckedAt' in data) || (data.lastCheckedAt is string && data.lastCheckedAt.size() <= 64))
+        && (!('retryAfterSeconds' in data) || (data.retryAfterSeconds is number && data.retryAfterSeconds >= 0 && data.retryAfterSeconds <= 86400))
+        && (!('cooldownUntil' in data) || (data.cooldownUntil is string && data.cooldownUntil.size() <= 64))
+        && (!('quotaInfo' in data) || (data.quotaInfo is string && data.quotaInfo.size() <= 240))
+        && data.enabled is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidModelProvider(data) {
+      return data.keys().hasAll(['id', 'name', 'enabled', 'status', 'quotaLimitDaily', 'quotaUsedToday', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'name', 'enabled', 'status', 'verified', 'lastCheckedAt', 'retryAfterSeconds', 'cooldownUntil', 'quotaLimitDaily', 'quotaUsedToday', 'lastError', 'updatedAt'])
+        && isValidId(data.id)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.enabled is bool
+        && data.status in ['operational', 'free_quota_available', 'busy', 'quota_exhausted', 'api_key_required', 'billing_required', 'offline', 'provider_offline', 'configuration_required', 'disabled', 'error']
+        && (!('verified' in data) || data.verified is bool)
+        && (!('lastCheckedAt' in data) || (data.lastCheckedAt is string && data.lastCheckedAt.size() <= 64))
+        && (!('retryAfterSeconds' in data) || (data.retryAfterSeconds is number && data.retryAfterSeconds >= 0 && data.retryAfterSeconds <= 86400))
+        && (!('cooldownUntil' in data) || (data.cooldownUntil is string && data.cooldownUntil.size() <= 64))
+        && data.quotaLimitDaily is number && data.quotaLimitDaily >= 0 && data.quotaLimitDaily <= 1000000
+        && data.quotaUsedToday is number && data.quotaUsedToday >= 0 && data.quotaUsedToday <= 1000000
+        && (!('lastError' in data) || (data.lastError is string && data.lastError.size() <= 500))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'createdAt'])
+        && isValidId(data.uid)
+        && isValidEmail(data.email)
+        && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 80))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSystemSettings(data) {
+      return data.keys().hasAll(['id', 'newUserFreeCredits', 'dailyLoginBonusCredits', 'cost720p', 'cost1080p', 'maxDailyGenerations', 'maintenanceMode', 'developerBrandingEnabled', 'developerBrandingStyle', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'newUserFreeCredits', 'dailyLoginBonusCredits', 'cost720p', 'cost1080p', 'maxDailyGenerations', 'maxVideoDurationSeconds', 'maxLongVideoDurationSeconds', 'enabledDurationPresets', 'durationCreditTiers', 'modelCreditSurcharges', 'maintenanceMode', 'freeOnlyMode', 'developerBrandingEnabled', 'developerBrandingStyle', 'updatedAt'])
+        && isValidId(data.id)
+        && data.newUserFreeCredits is number && data.newUserFreeCredits >= 0 && data.newUserFreeCredits <= 10000
+        && data.dailyLoginBonusCredits is number && data.dailyLoginBonusCredits >= 0 && data.dailyLoginBonusCredits <= 10000
+        && data.cost720p is number && data.cost720p >= 0 && data.cost720p <= 1000
+        && data.cost1080p is number && data.cost1080p >= 0 && data.cost1080p <= 1000
+        && data.maxDailyGenerations is number && data.maxDailyGenerations >= 0 && data.maxDailyGenerations <= 10000
+        && (!('maxVideoDurationSeconds' in data) || (data.maxVideoDurationSeconds is number && data.maxVideoDurationSeconds >= 1 && data.maxVideoDurationSeconds <= 1250))
+        && (!('maxLongVideoDurationSeconds' in data) || (data.maxLongVideoDurationSeconds is number && data.maxLongVideoDurationSeconds >= 1 && data.maxLongVideoDurationSeconds <= 1250))
+        && (!('enabledDurationPresets' in data) || (data.enabledDurationPresets is list && data.enabledDurationPresets.size() <= 20 && (data.enabledDurationPresets.size() == 0 || data.enabledDurationPresets[0] is number)))
+        && (!('durationCreditTiers' in data) || (data.durationCreditTiers is list && data.durationCreditTiers.size() <= 20 && (data.durationCreditTiers.size() == 0 || data.durationCreditTiers[0] is map)))
+        && (!('modelCreditSurcharges' in data) || (data.modelCreditSurcharges is map && data.modelCreditSurcharges.size() <= 20))
+        && data.maintenanceMode is bool
+        && (!('freeOnlyMode' in data) || data.freeOnlyMode is bool)
+        && data.developerBrandingEnabled is bool
+        && data.developerBrandingStyle in ['gradient', 'minimal', 'signature']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGenerationLog(data) {
+      return data.keys().hasAll(['id', 'level', 'message', 'createdAt'])
+        && data.keys().hasOnly(['id', 'generationId', 'userId', 'modelId', 'level', 'message', 'createdAt'])
+        && isValidId(data.id)
+        && (!('generationId' in data) || isValidId(data.generationId))
+        && (!('userId' in data) || isValidId(data.userId))
+        && (!('modelId' in data) || isValidId(data.modelId))
+        && data.level in ['info', 'warn', 'error']
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 1000
+        && data.createdAt is timestamp;
+    }
+
+    function isValidContactMessage(data) {
+      return data.keys().hasAll(['id', 'name', 'email', 'subject', 'message', 'createdAt'])
+        && data.keys().hasOnly(['id', 'name', 'email', 'subject', 'message', 'userId', 'createdAt'])
+        && isValidId(data.id)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && isValidEmail(data.email)
+        && data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 140
+        && data.message is string && data.message.size() >= 5 && data.message.size() <= 2000
+        && (!('userId' in data) || isValidId(data.userId))
+        && data.createdAt is timestamp;
+    }
+
+    // 1. users collection (PII isolated to owner or admin; role & status locked from non-admin mutation)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId)
+        && isSignedIn()
+        && isValidUserProfile(incoming())
+        && incoming().uid == userId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (isOwner(userId) && incoming().role == 'user' && (!('isOwner' in incoming()) || incoming().isOwner == false) && incoming().accountStatus == 'active')
+        );
+      allow update: if isValidId(userId)
+        && isSignedIn()
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().accountStatus == existing().accountStatus
+            && incoming().email == existing().email
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'notificationsEnabled', 'preferredStyle', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // 2. user_credits collection (read-only for owner, writable ONLY by admin)
+    match /user_credits/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId)
+        && isAdmin()
+        && isValidUserCredits(incoming())
+        && incoming().userId == userId
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isAdmin()
+        && isValidUserCredits(incoming())
+        && incoming().userId == existing().userId
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // 3. video_generations collection (owner-scoped read/delete, terminal state locked)
+    match /video_generations/{generationId} {
+      allow get: if isValidId(generationId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.userId == request.auth.uid);
+      allow create: if isValidId(generationId)
+        && isSignedIn()
+        && isValidVideoGeneration(incoming())
+        && incoming().id == generationId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (isAdmin() || (incoming().userId == request.auth.uid && incoming().status == 'queued'));
+      allow update: if isValidId(generationId)
+        && isSignedIn()
+        && isValidVideoGeneration(incoming())
+        && incoming().id == existing().id
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().userId == request.auth.uid
+            && existing().status in ['queued', 'processing']
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'videoUrl', 'errorMessage', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(generationId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    // 4. generation_queue collection
+    match /generation_queue/{queueId} {
+      allow get: if isValidId(queueId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.userId == request.auth.uid);
+      allow create: if isValidId(queueId)
+        && isSignedIn()
+        && isValidGenerationQueueItem(incoming())
+        && incoming().id == queueId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (isAdmin() || (incoming().userId == request.auth.uid && incoming().status == 'queued'));
+      allow update: if isValidId(queueId)
+        && isAdmin()
+        && isValidGenerationQueueItem(incoming())
+        && incoming().id == existing().id
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidId(queueId) && (isAdmin() || (isSignedIn() && existing().userId == request.auth.uid));
+    }
+
+    // 5. ai_models catalog (public read, admin write)
+    match /ai_models/{modelId} {
+      allow get: if isValidId(modelId);
+      allow list: if true;
+      allow create, update: if isValidId(modelId)
+        && isAdmin()
+        && isValidAiModel(incoming())
+        && incoming().id == modelId
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidId(modelId) && isAdmin();
+    }
+
+    // 6. model_providers catalog (public read, admin write)
+    match /model_providers/{providerId} {
+      allow get: if isValidId(providerId);
+      allow list: if true;
+      allow create, update: if isValidId(providerId)
+        && isAdmin()
+        && isValidModelProvider(incoming())
+        && incoming().id == providerId
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidId(providerId) && isAdmin();
+    }
+
+    // 7. admin_users registry (admin only)
+    match /admin_users/{userId} {
+      allow get: if isValidId(userId) && isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isValidId(userId)
+        && isAdmin()
+        && isValidAdminUser(incoming())
+        && incoming().uid == userId;
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // 8. system_settings (public read, admin write)
+    match /system_settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if true;
+      allow create, update: if isValidId(settingId)
+        && isAdmin()
+        && isValidSystemSettings(incoming())
+        && incoming().id == settingId
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidId(settingId) && isAdmin();
+    }
+
+    // 9. generation_logs (owner or admin read, admin write)
+    match /generation_logs/{logId} {
+      allow get: if isValidId(logId) && isSignedIn() && (isAdmin() || existing().userId == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || resource.data.userId == request.auth.uid);
+      allow create, update: if isValidId(logId)
+        && isAdmin()
+        && isValidGenerationLog(incoming())
+        && incoming().id == logId;
+      allow delete: if isValidId(logId) && isAdmin();
+    }
+
+    // 10. contact_messages (public submit with strict validation, admin read/delete)
+    match /contact_messages/{messageId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(messageId)
+        && isValidContactMessage(incoming())
+        && incoming().id == messageId
+        && incoming().createdAt == request.time
+        && (!('userId' in incoming()) || (isSignedIn() && incoming().userId == request.auth.uid));
+      allow update: if false;
+      allow delete: if isValidId(messageId) && isAdmin();
+    }
+  }
+}

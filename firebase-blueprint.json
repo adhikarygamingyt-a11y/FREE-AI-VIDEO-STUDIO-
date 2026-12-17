@@ -1,0 +1,273 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered studio user profile and account settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 512 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "isOwner": { "type": "boolean" },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended", "banned"] },
+        "notificationsEnabled": { "type": "boolean" },
+        "preferredStyle": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "UserCredits": {
+      "title": "UserCredits",
+      "description": "Authoritative credit ledger snapshot per user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "balance": { "type": "number" },
+        "reservedCredits": { "type": "number" },
+        "dailyRemaining": { "type": "number" },
+        "lastDailyResetDate": { "type": "string", "maxLength": 20 },
+        "totalEarned": { "type": "number" },
+        "totalSpent": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "balance", "dailyRemaining", "lastDailyResetDate", "totalEarned", "totalSpent", "updatedAt"]
+    },
+    "VideoGeneration": {
+      "title": "VideoGeneration",
+      "description": "Video generation job metadata and output reference",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mode": { "type": "string", "enum": ["text-to-video", "image-to-video"] },
+        "prompt": { "type": "string", "minLength": 3, "maxLength": 2000 },
+        "style": { "type": "string", "maxLength": 64 },
+        "modelId": { "type": "string", "maxLength": 64 },
+        "providerId": { "type": "string", "maxLength": 64 },
+        "resolution": { "type": "string", "enum": ["720p", "1080p"] },
+        "aspectRatio": { "type": "string", "enum": ["16:9", "9:16", "1:1", "4:5"] },
+        "durationSeconds": { "type": "number" },
+        "status": { "type": "string", "enum": ["queued", "processing", "completed", "failed"] },
+        "creditCost": { "type": "number" },
+        "creditsReserved": { "type": "boolean" },
+        "creditsSettled": { "type": "boolean" },
+        "creditsRefunded": { "type": "boolean" },
+        "originalModelId": { "type": "string", "maxLength": 64 },
+        "fallbackUsed": { "type": "boolean" },
+        "fallbackReason": { "type": "string", "maxLength": 500 },
+        "autoFallback": { "type": "boolean" },
+        "videoUrl": { "type": "string", "maxLength": 512 },
+        "errorMessage": { "type": "string", "maxLength": 1000 },
+        "totalScenes": { "type": "number" },
+        "completedScenes": { "type": "number" },
+        "downloadCount": { "type": "number" },
+        "lastDownloadedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "mode", "prompt", "style", "modelId", "providerId", "resolution", "aspectRatio", "durationSeconds", "status", "creditCost", "createdAt", "updatedAt"]
+    },
+    "GenerationQueueItem": {
+      "title": "GenerationQueueItem",
+      "description": "Asynchronous generation queue entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "generationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "modelId": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["queued", "processing", "completed", "failed", "cancelled"] },
+        "attempts": { "type": "number" },
+        "maxAttempts": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "generationId", "userId", "modelId", "status", "attempts", "maxAttempts", "createdAt", "updatedAt"]
+    },
+    "AiModel": {
+      "title": "AiModel",
+      "description": "AI video generation model capability configuration",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "providerId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "supportsTextToVideo": { "type": "boolean" },
+        "supportsImageToVideo": { "type": "boolean" },
+        "maxResolution": { "type": "string", "enum": ["720p", "1080p"] },
+        "maxDurationSeconds": { "type": "number" },
+        "nativeClipSeconds": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "available",
+            "free_quota_available",
+            "busy",
+            "quota_exhausted",
+            "api_key_required",
+            "billing_required",
+            "offline",
+            "provider_offline",
+            "configuration_required",
+            "disabled",
+            "unavailable"
+          ]
+        },
+        "verified": { "type": "boolean" },
+        "lastCheckedAt": { "type": "string", "maxLength": 64 },
+        "retryAfterSeconds": { "type": "number" },
+        "cooldownUntil": { "type": "string", "maxLength": 64 },
+        "quotaInfo": { "type": "string", "maxLength": 240 },
+        "enabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "providerId", "supportsTextToVideo", "supportsImageToVideo", "maxResolution", "maxDurationSeconds", "status", "enabled", "updatedAt"]
+    },
+    "ModelProvider": {
+      "title": "ModelProvider",
+      "description": "Model provider adapter configuration and quota state",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "enabled": { "type": "boolean" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "operational",
+            "free_quota_available",
+            "busy",
+            "quota_exhausted",
+            "api_key_required",
+            "billing_required",
+            "offline",
+            "provider_offline",
+            "configuration_required",
+            "disabled",
+            "error"
+          ]
+        },
+        "verified": { "type": "boolean" },
+        "lastCheckedAt": { "type": "string", "maxLength": 64 },
+        "retryAfterSeconds": { "type": "number" },
+        "cooldownUntil": { "type": "string", "maxLength": 64 },
+        "quotaLimitDaily": { "type": "number" },
+        "quotaUsedToday": { "type": "number" },
+        "lastError": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "enabled", "status", "quotaLimitDaily", "quotaUsedToday", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator registry",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "SystemSettings": {
+      "title": "SystemSettings",
+      "description": "Global platform configuration and developer branding settings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "newUserFreeCredits": { "type": "number" },
+        "dailyLoginBonusCredits": { "type": "number" },
+        "cost720p": { "type": "number" },
+        "cost1080p": { "type": "number" },
+        "maxDailyGenerations": { "type": "number" },
+        "maxVideoDurationSeconds": { "type": "number" },
+        "maxLongVideoDurationSeconds": { "type": "number" },
+        "enabledDurationPresets": { "type": "array", "items": { "type": "number" } },
+        "durationCreditTiers": { "type": "array", "items": { "type": "object" } },
+        "modelCreditSurcharges": { "type": "object" },
+        "maintenanceMode": { "type": "boolean" },
+        "freeOnlyMode": { "type": "boolean" },
+        "developerBrandingEnabled": { "type": "boolean" },
+        "developerBrandingStyle": { "type": "string", "enum": ["gradient", "minimal", "signature"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "newUserFreeCredits", "dailyLoginBonusCredits", "cost720p", "cost1080p", "maxDailyGenerations", "maintenanceMode", "developerBrandingEnabled", "developerBrandingStyle", "updatedAt"]
+    },
+    "GenerationLog": {
+      "title": "GenerationLog",
+      "description": "Audit and diagnostic log entry for generation pipeline events",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "generationId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "modelId": { "type": "string", "maxLength": 64 },
+        "level": { "type": "string", "enum": ["info", "warn", "error"] },
+        "message": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "level", "message", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "User inquiry submitted from the Contact Us page",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "subject", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles isolated per user; non-admins cannot elevate role or status"
+    },
+    "/user_credits/{userId}": {
+      "schema": { "$ref": "#/entities/UserCredits" },
+      "description": "Read-only credit balance mirror per user; writable only by administrators"
+    },
+    "/video_generations/{generationId}": {
+      "schema": { "$ref": "#/entities/VideoGeneration" },
+      "description": "Video generation history scoped to owner userId or admin"
+    },
+    "/generation_queue/{queueId}": {
+      "schema": { "$ref": "#/entities/GenerationQueueItem" },
+      "description": "Generation queue state scoped to owner userId or admin"
+    },
+    "/ai_models/{modelId}": {
+      "schema": { "$ref": "#/entities/AiModel" },
+      "description": "Publicly readable AI model catalog; writable only by admins"
+    },
+    "/model_providers/{providerId}": {
+      "schema": { "$ref": "#/entities/ModelProvider" },
+      "description": "Publicly readable provider health status (no secrets); writable only by admins"
+    },
+    "/admin_users/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin registry readable/writable only by admins"
+    },
+    "/system_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SystemSettings" },
+      "description": "Publicly readable system settings & branding flags; writable only by admins"
+    },
+    "/generation_logs/{logId}": {
+      "schema": { "$ref": "#/entities/GenerationLog" },
+      "description": "Generation diagnostic logs readable by owner or admin; writable only by admins"
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact inquiries; anyone can create with valid payload, readable only by admins"
+    }
+  }
+}

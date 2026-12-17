@@ -1,0 +1,519 @@
+{
+  "users": {
+    "P8CSWIwxUfSdgEp3XM28SStBvBh1": {
+      "uid": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "email": "adhikarygamingyt@gmail.com",
+      "displayName": "ADHIKARY GAMING90YT",
+      "photoURL": "https://lh3.googleusercontent.com/a/ACg8ocIcxKT6ubB76WW0RjI07zLaQ4er1NuqoIW-Cb6rd1ZGPoj6Lw=s96-c",
+      "role": "admin",
+      "isOwner": true,
+      "accountStatus": "active",
+      "notificationsEnabled": true,
+      "preferredStyle": "realistic-cinematic",
+      "createdAt": "2026-12-16T12:50:46.332Z",
+      "updatedAt": "2026-12-16T12:50:46.332Z"
+    }
+  },
+  "user_credits": {
+    "P8CSWIwxUfSdgEp3XM28SStBvBh1": {
+      "userId": "P8CSWIwxUfSdgEp3XM28SStBvBh1",
+      "balance": 100,
+      "reservedCredits": 0,
+      "dailyRemaining": 10,
+      "dailyGenerationsUsed": 0,
+      "lastDailyResetDate": "2026-12-16",
+      "totalEarned": 100,
+      "totalSpent": 0,
+      "updatedAt": "2026-12-16T12:50:46.332Z"
+    }
+  },
+  "credit_transactions": [],
+  "video_generations": {},
+  "generation_queue": {},
+  "ai_models": {
+    "ltx-video": {
+      "id": "ltx-video",
+      "name": "LTX-Video 0.9.5",
+      "family": "Lightricks",
+      "providerId": "huggingface-spaces",
+      "providerName": "Free ZeroGPU Spaces / Self-Hosted GPU",
+      "isFree": true,
+      "requiresBilling": false,
+      "supportsTextToVideo": true,
+      "supportsImageToVideo": true,
+      "supportedResolutions": [
+        "720p"
+      ],
+      "maxResolution": "720p",
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "supportedDurations": [
+        1,
+        2,
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60,
+        120,
+        180,
+        300,
+        600,
+        900,
+        1200,
+        1250
+      ],
+      "maxDurationSeconds": 1250,
+      "nativeClipSeconds": 6,
+      "defaultQualityNotes": "Fast open-source T2V & I2V diffusion transformer with fluid camera motion.",
+      "limitationsNote": "Native 720p max (6s native AI clip, extended up to 20m 50s via multi-scene FFmpeg chaining). Runs on free ZeroGPU Spaces, HF_TOKEN, or LTX_API_URL.",
+      "quotaInfo": "100% Free ZeroGPU Space / HF Inference or self-hosted Colab/Kaggle GPU",
+      "enabled": true,
+      "status": "free_quota_available",
+      "verified": true,
+      "configRequirement": "Free ZeroGPU Space, HF_TOKEN, or LTX_API_URL",
+      "updatedAt": "2026-12-16T12:53:52.344Z",
+      "lastCheckedAt": "2026-12-16T12:53:51.702Z",
+      "retryAfterSeconds": null,
+      "cooldownUntil": null
+    },
+    "wan-2.1": {
+      "id": "wan-2.1",
+      "name": "Wan 2.1 (14B Cinema)",
+      "family": "Alibaba Wan AI",
+      "providerId": "huggingface-spaces",
+      "providerName": "Free ZeroGPU Spaces / Self-Hosted GPU",
+      "isFree": true,
+      "requiresBilling": false,
+      "supportsTextToVideo": true,
+      "supportsImageToVideo": true,
+      "supportedResolutions": [
+        "720p"
+      ],
+      "maxResolution": "720p",
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "supportedDurations": [
+        1,
+        2,
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60,
+        120,
+        180,
+        300,
+        600,
+        900,
+        1200,
+        1250
+      ],
+      "maxDurationSeconds": 1250,
+      "nativeClipSeconds": 8,
+      "defaultQualityNotes": "Strong human motion, realistic physics, detailed 720p textures.",
+      "limitationsNote": "Native 720p output (8s native AI clip, extended up to 20m 50s via multi-scene FFmpeg chaining). Runs on free ZeroGPU Spaces / HF_TOKEN or WAN_API_URL.",
+      "quotaInfo": "100% Free ZeroGPU Space / HF Inference or self-hosted GPU queue",
+      "enabled": true,
+      "status": "available",
+      "verified": true,
+      "configRequirement": "Free ZeroGPU Space, HF_TOKEN, or WAN_API_URL",
+      "updatedAt": "2026-12-16T12:53:52.344Z",
+      "lastCheckedAt": "2026-12-16T12:53:51.709Z",
+      "retryAfterSeconds": null,
+      "cooldownUntil": null
+    },
+    "cogvideox-5b": {
+      "id": "cogvideox-5b",
+      "name": "CogVideoX-5B",
+      "family": "Zhipu THUDM",
+      "providerId": "huggingface-spaces",
+      "providerName": "Free ZeroGPU Spaces / Self-Hosted GPU",
+      "isFree": true,
+      "requiresBilling": false,
+      "supportsTextToVideo": true,
+      "supportsImageToVideo": true,
+      "supportedResolutions": [
+        "720p"
+      ],
+      "maxResolution": "720p",
+      "supportedAspectRatios": [
+        "16:9",
+        "1:1"
+      ],
+      "supportedDurations": [
+        1,
+        2,
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60,
+        120,
+        180,
+        300,
+        600,
+        900,
+        1200,
+        1250
+      ],
+      "maxDurationSeconds": 1250,
+      "nativeClipSeconds": 6,
+      "defaultQualityNotes": "Coherent 6-second open-source scene generation and camera motion.",
+      "limitationsNote": "Supports 16:9 and 1:1 at native 720p (6s native AI clip, extended up to 20m 50s via FFmpeg chaining). Uses free ZeroGPU Space, HF_TOKEN, or COGVIDEO_API_URL.",
+      "quotaInfo": "100% Free ZeroGPU Space / HF Inference or self-hosted GPU queue",
+      "enabled": true,
+      "status": "free_quota_available",
+      "verified": true,
+      "configRequirement": "Free ZeroGPU Space, HF_TOKEN, or COGVIDEO_API_URL",
+      "updatedAt": "2026-12-16T12:53:52.344Z",
+      "lastCheckedAt": "2026-12-16T12:53:51.702Z",
+      "retryAfterSeconds": null,
+      "cooldownUntil": null
+    },
+    "hunyuan-video": {
+      "id": "hunyuan-video",
+      "name": "HunyuanVideo",
+      "family": "Tencent Hunyuan",
+      "providerId": "huggingface-spaces",
+      "providerName": "Free ZeroGPU Spaces / HF Inference / Self-Hosted GPU",
+      "isFree": true,
+      "requiresBilling": false,
+      "supportsTextToVideo": true,
+      "supportsImageToVideo": false,
+      "supportedResolutions": [
+        "720p"
+      ],
+      "maxResolution": "720p",
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "supportedDurations": [
+        1,
+        2,
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60,
+        120,
+        180,
+        300,
+        600,
+        900,
+        1200,
+        1250
+      ],
+      "maxDurationSeconds": 1250,
+      "nativeClipSeconds": 8,
+      "defaultQualityNotes": "High cinematic realism, consistent lighting, natural character framing.",
+      "limitationsNote": "Text-to-Video only at native 720p (8s native clip, extended up to 20m 50s via FFmpeg chaining). Runs on free ZeroGPU Space, HF_TOKEN, or HUNYUAN_API_URL.",
+      "quotaInfo": "100% Free ZeroGPU Space / HF Inference or HUNYUAN_API_URL",
+      "enabled": true,
+      "status": "free_quota_available",
+      "verified": true,
+      "configRequirement": "Free ZeroGPU Space, HF_TOKEN, or HUNYUAN_API_URL",
+      "updatedAt": "2026-12-16T12:53:52.344Z",
+      "lastCheckedAt": "2026-12-16T12:53:51.702Z",
+      "retryAfterSeconds": null,
+      "cooldownUntil": null
+    },
+    "google-veo": {
+      "id": "google-veo",
+      "name": "Google Veo (Omni Flash)",
+      "family": "Google DeepMind (Paid Service Disabled)",
+      "providerId": "google-veo",
+      "providerName": "Google Veo API (Disabled)",
+      "isFree": false,
+      "requiresBilling": true,
+      "supportsTextToVideo": true,
+      "supportsImageToVideo": true,
+      "supportedResolutions": [
+        "720p",
+        "1080p"
+      ],
+      "maxResolution": "1080p",
+      "supportedAspectRatios": [
+        "16:9",
+        "9:16"
+      ],
+      "supportedDurations": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "maxDurationSeconds": 10,
+      "defaultQualityNotes": "Disabled because Google Cloud billing or a paid API key is required.",
+      "limitationsNote": "Permanently disabled under the 100% Free-Only Policy. Zero billing or paid API keys are ever requested.",
+      "quotaInfo": "Disabled — requires paid billing",
+      "enabled": false,
+      "status": "billing_required",
+      "configRequirement": "Disabled (Requires Paid Billing)",
+      "updatedAt": "2026-12-16T12:53:52.344Z",
+      "verified": true,
+      "retryAfterSeconds": null,
+      "cooldownUntil": null
+    }
+  },
+  "model_providers": {
+    "huggingface-spaces": {
+      "id": "huggingface-spaces",
+      "name": "Hugging Face Primary Free ZeroGPU Spaces",
+      "adapterType": "huggingface-spaces",
+      "isFree": true,
+      "requiresBilling": false,
+      "enabled": true,
+      "configured": true,
+      "status": "free_quota_available",
+      "verified": true,
+      "quotaLimitDaily": 100,
+      "quotaUsedToday": 0,
+      "lastError": null,
+      "configHint": "Primary open-source ZeroGPU Spaces (no credit card). Adding a valid free HF_TOKEN increases personal GPU quota.",
+      "updatedAt": "2026-12-16T12:53:52.344Z",
+      "lastCheckedAt": "2026-12-16T12:53:51.702Z",
+      "retryAfterSeconds": null,
+      "cooldownUntil": null
+    },
+    "huggingface-spaces-mirror": {
+      "id": "huggingface-spaces-mirror",
+      "name": "Community Mirror Free ZeroGPU Spaces",
+      "adapterType": "huggingface-spaces-mirror",
+      "isFree": true,
+      "requiresBilling": false,
+      "enabled": true,
+      "configured": true,
+      "status": "free_quota_available",
+      "verified": true,
+      "quotaLimitDaily": 100,
+      "quotaUsedToday": 0,
+      "lastError": null,
+      "configHint": "Independent secondary community ZeroGPU Spaces used automatically if Primary ZeroGPU quota is busy or exhausted.",
+      "updatedAt": "2026-12-16T12:53:52.344Z",
+      "lastCheckedAt": "2026-12-16T12:53:51.706Z",
+      "retryAfterSeconds": null,
+      "cooldownUntil": null
+    },
+    "huggingface": {
+      "id": "huggingface",
+      "name": "Hugging Face Free Inference",
+      "adapterType": "huggingface",
+      "isFree": true,
+      "requiresBilling": false,
+      "enabled": true,
+      "configured": true,
+      "status": "free_quota_available",
+      "verified": true,
+      "quotaLimitDaily": 50,
+      "quotaUsedToday": 0,
+      "lastError": null,
+      "configHint": "Add a free HF_TOKEN (no billing/card) in Settings > Secrets; validated against Hugging Face API.",
+      "updatedAt": "2026-12-16T12:53:52.344Z",
+      "lastCheckedAt": "2026-12-16T12:53:51.706Z",
+      "retryAfterSeconds": null,
+      "cooldownUntil": null
+    },
+    "self-hosted": {
+      "id": "self-hosted",
+      "name": "Self-Hosted Free GPU (Colab / Kaggle / Local)",
+      "adapterType": "self-hosted",
+      "isFree": true,
+      "requiresBilling": false,
+      "enabled": true,
+      "configured": true,
+      "status": "operational",
+      "quotaLimitDaily": 200,
+      "quotaUsedToday": 0,
+      "lastError": null,
+      "configHint": "Set WAN_API_URL, LTX_API_URL, HUNYUAN_API_URL, or COGVIDEO_API_URL to your free GPU tunnel.",
+      "updatedAt": "2026-12-16T12:53:52.344Z",
+      "verified": true,
+      "lastCheckedAt": "2026-12-16T12:53:51.709Z",
+      "retryAfterSeconds": null,
+      "cooldownUntil": null
+    },
+    "google-veo": {
+      "id": "google-veo",
+      "name": "Google Veo API (Billing Required — Disabled)",
+      "adapterType": "google-veo",
+      "isFree": false,
+      "requiresBilling": true,
+      "enabled": false,
+      "configured": false,
+      "status": "billing_required",
+      "quotaLimitDaily": 40,
+      "quotaUsedToday": 0,
+      "lastError": null,
+      "configHint": "Permanently disabled under the 100% Free-Only Policy (no billing or paid keys).",
+      "updatedAt": "2026-12-16T12:53:52.344Z",
+      "verified": true,
+      "retryAfterSeconds": null,
+      "cooldownUntil": null
+    }
+  },
+  "admin_users": {},
+  "system_settings": {
+    "id": "global",
+    "newUserFreeCredits": 100,
+    "dailyLoginBonusCredits": 5,
+    "cost720p": 9,
+    "cost1080p": 20,
+    "maxDailyGenerations": 10,
+    "maxVideoDurationSeconds": 1250,
+    "maxLongVideoDurationSeconds": 1250,
+    "enabledDurationPresets": [
+      1,
+      2,
+      5,
+      10,
+      15,
+      20,
+      30,
+      45,
+      60,
+      120,
+      180,
+      300,
+      600,
+      900,
+      1200,
+      1250
+    ],
+    "durationCreditTiers": [
+      {
+        "id": "tier_1_5s",
+        "label": "1–5 seconds",
+        "minSeconds": 1,
+        "maxSeconds": 5,
+        "credits": 5
+      },
+      {
+        "id": "tier_6_10s",
+        "label": "6–10 seconds",
+        "minSeconds": 6,
+        "maxSeconds": 10,
+        "credits": 10
+      },
+      {
+        "id": "tier_11_20s",
+        "label": "11–20 seconds",
+        "minSeconds": 11,
+        "maxSeconds": 20,
+        "credits": 20
+      },
+      {
+        "id": "tier_21_30s",
+        "label": "21–30 seconds",
+        "minSeconds": 21,
+        "maxSeconds": 30,
+        "credits": 35
+      },
+      {
+        "id": "tier_31_45s",
+        "label": "31–45 seconds",
+        "minSeconds": 31,
+        "maxSeconds": 45,
+        "credits": 50
+      },
+      {
+        "id": "tier_46_60s",
+        "label": "46–60 seconds",
+        "minSeconds": 46,
+        "maxSeconds": 60,
+        "credits": 70
+      },
+      {
+        "id": "tier_1_2m",
+        "label": "1–2 minutes",
+        "minSeconds": 61,
+        "maxSeconds": 120,
+        "credits": 120
+      },
+      {
+        "id": "tier_2_3m",
+        "label": "2–3 minutes",
+        "minSeconds": 121,
+        "maxSeconds": 180,
+        "credits": 200
+      },
+      {
+        "id": "tier_3_5m",
+        "label": "3–5 minutes",
+        "minSeconds": 181,
+        "maxSeconds": 300,
+        "credits": 350
+      },
+      {
+        "id": "tier_5_10m",
+        "label": "5–10 minutes",
+        "minSeconds": 301,
+        "maxSeconds": 600,
+        "credits": 700
+      },
+      {
+        "id": "tier_10_15m",
+        "label": "10–15 minutes",
+        "minSeconds": 601,
+        "maxSeconds": 900,
+        "credits": 1200
+      },
+      {
+        "id": "tier_15_20m",
+        "label": "15–20+ minutes",
+        "minSeconds": 901,
+        "maxSeconds": 1250,
+        "credits": 2000
+      }
+    ],
+    "modelCreditSurcharges": {},
+    "maintenanceMode": false,
+    "freeOnlyMode": true,
+    "developerBrandingEnabled": true,
+    "developerBrandingStyle": "gradient",
+    "updatedAt": "2026-12-14T13:05:41.837Z"
+  },
+  "generation_logs": [],
+  "notifications": {},
+  "contact_messages": [
+    {
+      "id": "msg_76c63205-77a",
+      "name": "Abir Tester",
+      "email": "tester@example.com",
+      "subject": "Provider Quota Verification",
+      "message": "Checking contact message submission endpoint in Round 2.",
+      "createdAt": "2026-12-14T12:21:06.777Z"
+    },
+    {
+      "id": "msg_30b1ee58-d83",
+      "name": "Abir Tester",
+      "email": "tester@example.com",
+      "subject": "Provider Quota Verification",
+      "message": "Checking contact message submission endpoint in Round 2.",
+      "createdAt": "2026-12-14T12:20:26.650Z"
+    }
+  ],
+  "recent_fingerprints": {},
+  "rate_limits": {
+    "P8CSWIwxUfSdgEp3XM28SStBvBh1": [
+      1797253424422,
+      1797253430980
+    ]
+  }
+}
